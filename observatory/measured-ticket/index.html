@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:image" content="https://xrpvaluation.info/card.png" />
+  <meta name="twitter:image" content="https://xrpvaluation.info/card.png" />
+  <title>The Measured Ticket · Observatory No. 5 · XRP Valuation Series</title>
+  <meta name="description" content="The series has always sized XRP against round-number payments. The Bank of Japan publishes real ones every month. Here is what one average wholesale yen payment looks like, and how far today's XRP market is from carrying it." />
+  <meta property="og:title" content="The Measured Ticket" />
+  <meta property="og:description" content="How big is one real wholesale payment, and how far is today's XRP market from carrying it?" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The Measured Ticket" />
+  <meta name="twitter:description" content="How big is one real wholesale payment, and how far is today's XRP market from carrying it?" />
+  <link rel="canonical" href="https://xrpvaluation.info/observatory/measured-ticket/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --paper: #ffffff;
+      --paper-soft: #f7f3ea;
+      --paper-deep: #f4efe4;
+      --ink: #171512;
+      --ink-soft: #3a342e;
+      --ink-medium: #61594f;
+      --ink-faint: #6f665a;
+      --rule: #d8d0c3;
+      --rule-strong: #1a1a1a;
+      --accent: #7a5c20;
+      --display: "Newsreader", Georgia, serif;
+      --body: "Newsreader", Georgia, serif;
+      --ui: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --text-width: 680px;
+      --page-width: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.72; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── TOPBAR ── */
+    .topbar { max-width: var(--page-width); margin: 0 auto; padding: 24px 28px 0; }
+    .topbar-inner { border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); padding: 15px 0 13px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--ui); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-medium); }
+    .topbar-left { font-weight: 600; color: var(--accent); }
+    .topbar-left a { color: var(--accent); }
+    .topbar-left a:hover { opacity: 0.75; }
+    .topbar-right { letter-spacing: 0.1em; color: var(--ink-faint); }
+
+    /* ── LAYOUT ── */
+    .article-wrap { max-width: var(--page-width); margin: 0 auto; padding: 56px 28px 120px; display: grid; grid-template-columns: 1fr min(var(--text-width), 100%) 1fr; }
+    .article-wrap > * { grid-column: 2; }
+
+    /* ── POST HEADER ── */
+    .post-header { margin-bottom: 56px; }
+    .post-section { display: inline-flex; align-items: center; gap: 10px; font-family: var(--ui); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 24px; }
+    .post-section::before { content: ""; display: inline-block; width: 20px; height: 1px; background: var(--accent); }
+
+    h1.post-title { font-family: var(--display); font-size: clamp(36px, 6vw, 62px); line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 22px; }
+    h1.post-title em { font-style: italic; color: var(--accent); }
+
+    .post-deck { font-family: var(--display); font-style: italic; font-size: clamp(19px, 2.5vw, 24px); line-height: 1.45; color: var(--ink-medium); margin-bottom: 32px; }
+
+    .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+    .post-meta .meta-tag { color: var(--accent); font-weight: 600; }
+    .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--rule); flex-shrink: 0; }
+
+    /* ── BODY ── */
+    .post-body { padding-top: 48px; }
+    .post-body p { margin-bottom: 28px; font-size: 20px; line-height: 1.72; color: var(--ink-soft); }
+    .post-body p:first-child { font-size: 22px; line-height: 1.65; color: var(--ink); }
+    .post-body h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); margin: 52px 0 20px; padding-top: 40px; border-top: 1px solid var(--rule); }
+    .post-body a.inline { color: var(--accent); border-bottom: 1px solid rgba(122,92,32,0.3); }
+    .post-body a.inline:hover { border-bottom-color: var(--accent); }
+    .post-body ul.plain { margin: 0 0 28px 24px; }
+    .post-body ul.plain li { margin-bottom: 14px; font-size: 19px; line-height: 1.65; color: var(--ink-soft); }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote { margin: 44px 0; padding: 28px 32px; border-left: 3px solid var(--accent); background: var(--paper-soft); }
+    .pull-quote p { font-family: var(--display); font-size: clamp(20px, 2.5vw, 26px) !important; font-style: italic; line-height: 1.45; color: var(--ink) !important; margin-bottom: 0 !important; }
+
+    /* ── MATH BLOCK (dark) ── */
+    .math-block { margin: 36px 0; padding: 24px 28px; background: var(--ink); border-radius: 4px; }
+    .math-block .math-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
+    .math-block .math-line { font-family: var(--mono); font-size: 15px; color: #fff; line-height: 1.9; }
+    .math-block .math-line .var { color: #c9a84c; }
+    .math-block .math-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.6; }
+
+    /* ── CALLOUT ── */
+    .callout { margin: 36px 0; padding: 22px 26px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: var(--paper-soft); }
+    .callout-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .callout p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
+    .callout p:last-child { margin-bottom: 0 !important; }
+
+    /* ── STAT STRIP ── */
+    .stat-strip { margin: 36px 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); overflow: hidden; }
+    .stat-cell { padding: 20px 22px; background: var(--paper); border-right: 1px solid var(--rule); }
+    .stat-cell:last-child { border-right: none; }
+    .stat-number { font-family: var(--display); font-size: 30px; font-weight: 500; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-family: var(--ui); font-size: 12px; color: var(--ink-faint); line-height: 1.45; }
+
+    /* ── GRID TABLES ── */
+    .grid-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
+    .grid-table-head { display: grid; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .grid-row { display: grid; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
+    .grid-row:nth-child(even) { background: var(--paper-soft); }
+    .grid-row.highlight { background: #f0ebe0; border-left: 3px solid var(--accent); }
+    .cols-3 { grid-template-columns: 1.3fr 1fr 1fr; }
+    .cols-4 { grid-template-columns: 1.2fr 1fr 1fr 0.9fr; }
+    .g-name { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .g-cell { font-family: var(--ui); font-size: 13px; color: var(--ink-medium); line-height: 1.5; }
+    .g-cell.accent { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; }
+    .g-cell.up { color: #2d6a2d; }
+    .g-cell.down { color: #8b1a1a; }
+    .table-note { padding: 12px 20px; background: var(--paper-deep); border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--ink-faint); line-height: 1.6; }
+
+    /* ── SOURCES ── */
+    .sources { margin: 36px 0 0; padding: 22px 24px; border: 1px solid var(--rule); background: var(--paper); }
+    .sources-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .sources ol { margin-left: 20px; }
+    .sources li { font-family: var(--ui); font-size: 14px; line-height: 1.6; color: var(--ink-medium); margin-bottom: 8px; }
+    .sources li a { color: var(--accent); border-bottom: 1px solid rgba(122,92,32,0.3); }
+    .sources li a:hover { border-bottom-color: var(--accent); }
+
+    /* ── FRAMEWORK REF ── */
+    .framework-ref { margin: 40px 0; padding: 22px 24px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: var(--paper); }
+    .framework-ref-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .framework-ref p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
+    .framework-ref p:last-child { margin-bottom: 0 !important; }
+    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(122,92,32,0.3); }
+    .framework-ref a:hover { border-bottom-color: var(--accent); }
+
+    /* ── CLOSING LINE ── */
+    .closing-line { margin: 56px 0 0; font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); text-align: center; }
+    .closing-line em { color: var(--accent); }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer { margin-top: 40px; padding: 18px 20px; background: var(--paper-soft); border: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.7; }
+
+    /* ── POST FOOTER ── */
+    .post-footer { margin-top: 72px; padding-top: 32px; border-top: 2px solid var(--rule-strong); }
+    .post-footer-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; margin-bottom: 20px; }
+    .post-footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .footer-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--rule); background: var(--paper); font-family: var(--ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-medium); font-weight: 500; transition: border-color 0.15s, color 0.15s; }
+    .footer-link:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .footer-link.primary:hover { background: #5c4418; border-color: #5c4418; }
+    .footer-link::after { content: "→"; font-size: 13px; }
+
+    /* ── SITE FOOTER ── */
+    .site-footer { max-width: var(--page-width); margin: 0 auto; padding: 0 28px 40px; }
+    .site-footer-inner { border-top: 1px solid var(--rule); padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      body { font-size: 19px; }
+      .article-wrap { grid-template-columns: 1fr; padding: 40px 20px 80px; }
+      .article-wrap > * { grid-column: 1; }
+      .stat-strip { grid-template-columns: 1fr; }
+      .stat-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+      .stat-cell:last-child { border-bottom: none; }
+      .grid-table-head { display: none; }
+      .grid-row.cols-3, .grid-row.cols-4 { grid-template-columns: 1fr; gap: 6px; }
+      .grid-row .g-cell::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px; }
+      .site-footer { padding: 0 20px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><a href="/">XRP Valuation Series</a> &nbsp;·&nbsp; The Observatory</div>
+    <div class="topbar-right">The Observatory · November 30, 2026</div>
+  </div>
+</header>
+
+<article class="article-wrap">
+
+  <div class="post-header">
+    <div class="post-section">The Observatory &nbsp;·&nbsp; No. 5</div>
+    <h1 class="post-title">The <em>measured</em> ticket.</h1>
+    <p class="post-deck">
+      This series has always sized XRP against round-number payments: $100 million, $2 billion,
+      $10 billion. The Bank of Japan publishes real ones every month. Here is what one average
+      wholesale yen payment looks like, how far today's XRP market is from carrying it, and why
+      that gap is a number worth tracking.
+    </p>
+    <div class="post-meta">
+      <span class="meta-tag">The Observatory</span>
+      <span class="meta-dot"></span>
+      <span>General Audience</span>
+      <span class="meta-dot"></span>
+      <span>Bank of Japan · Payment Statistics</span>
+      <span class="meta-dot"></span>
+      <span>Square Root Law · Ticket Size</span>
+      <span class="meta-dot"></span>
+      <span>November 30, 2026</span>
+    </div>
+  </div>
+
+  <div class="post-body">
+
+    <p>
+      An engineer sizing a bridge has two ways to find out how heavy the trucks are. She can assume a
+      weight and design for it. Or she can drive to a weigh station and read the scale.
+    </p>
+
+    <p>
+      This series has mostly done the first. <a class="inline" href="/part1/">Part I</a> sized the
+      institutional case against a single $2 billion payment. The
+      <a class="inline" href="/calculator/">calculator</a> runs scenarios from $100 million up to
+      $50 billion. Those are reasonable design loads, and they are stated openly. But they are assumed,
+      not measured.
+    </p>
+
+    <p>
+      This piece does the second. On November 30, the Bank of Japan released its monthly payment and
+      settlement statistics for October 2026. The release is a set of tables with no commentary. It
+      reports how much money moved through Japan's main payment systems each day, and how many separate
+      payments it took. Divide one by the other and you have the weight of an average truck.
+    </p>
+
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <div class="stat-number">&yen;30.9T</div>
+        <div class="stat-label">Yen settled each day for foreign-exchange trades, October 2026. About $197 billion.</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">36,293</div>
+        <div class="stat-label">Separate payments it took each day to move that amount</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">$5.4M</div>
+        <div class="stat-label">The average size of one of those payments (&yen;852 million)</div>
+      </div>
+    </div>
+
+    <h2>What the weigh station shows</h2>
+
+    <p>
+      Four of the flows in the release matter for this series. The first is the yen side of
+      foreign-exchange trades, which is the closest thing in the data to cross-border money. The other
+      three are domestic: large bank transfers, everything settled across accounts at the central bank,
+      and government bond trades where the bond and the cash change hands together.
+    </p>
+
+    <div class="grid-table">
+      <div class="grid-table-head cols-4">
+        <div>Yen flow, October 2026</div>
+        <div>Payments per day</div>
+        <div>Value per day</div>
+        <div>Average payment</div>
+      </div>
+      <div class="grid-row cols-4 highlight">
+        <div class="g-name">Foreign-exchange yen clearing</div>
+        <div class="g-cell" data-label="Payments per day">36,293</div>
+        <div class="g-cell" data-label="Value per day">&yen;30.9 trillion</div>
+        <div class="g-cell accent" data-label="Average payment">$5.4 million</div>
+      </div>
+      <div class="grid-row cols-4">
+        <div class="g-name">Large bank transfers (&yen;100 million and up)</div>
+        <div class="g-cell" data-label="Payments per day">12,999</div>
+        <div class="g-cell" data-label="Value per day">&yen;14.1 trillion</div>
+        <div class="g-cell accent" data-label="Average payment">$6.9 million</div>
+      </div>
+      <div class="grid-row cols-4">
+        <div class="g-name">Everything settled at the central bank</div>
+        <div class="g-cell" data-label="Payments per day">94,104</div>
+        <div class="g-cell" data-label="Value per day">&yen;233.0 trillion</div>
+        <div class="g-cell accent" data-label="Average payment">$15.8 million</div>
+      </div>
+      <div class="grid-row cols-4">
+        <div class="g-name">Government bond trades, bond against cash</div>
+        <div class="g-cell" data-label="Payments per day">30,382</div>
+        <div class="g-cell" data-label="Value per day">&yen;102.4 trillion</div>
+        <div class="g-cell accent" data-label="Average payment">$21.5 million</div>
+      </div>
+      <div class="table-note">Daily averages for October 2026, from the Bank of Japan's Payment and Settlement Statistics. Average payment = value &divide; number of payments, converted at about &yen;157 per dollar. The bond row is at face value. These are averages, not the largest payments.</div>
+    </div>
+
+    <p>
+      One detail in the foreign-exchange row is worth a sentence. Compared with October 2025, the number
+      of payments rose 3.2%, while the value rose 23.2%. The same number of trucks, carrying a good deal
+      more. Average payment size is not a fixed fact about a market. It moves.
+    </p>
+
+    <h2>What today's market can carry</h2>
+
+    <p>
+      The series' core tool is the square-root law of market impact. In plain terms: how far a trade
+      moves the price depends on how big the trade is compared with how much the market trades in a day.
+      Turn that around and it tells you the largest single trade a market can absorb before the price
+      moves more than a buyer will accept.
+    </p>
+
+    <div class="math-block">
+      <div class="math-label">The square-root law, turned around</div>
+      <div class="math-line">largest ticket = <span class="var">V</span> &times; (tolerance / <span class="var">&sigma;</span>)&sup2;</div>
+      <div class="math-line">at 10 bp and 5%: largest ticket = <span class="var">V</span> &divide; 2,500</div>
+      <div class="math-note">V = daily traded volume &middot; &sigma; = daily volatility &middot; tolerance = the slippage an institution will accept. 10 basis points is the series' institutional benchmark; 5% is roughly XRP's daily volatility today. These are the same settings the Terminal uses for its headline capacity figure.</div>
+    </div>
+
+    <p>
+      In the second half of November 2026, trackers put XRP's daily spot volume somewhere between about
+      $0.7 billion and $1.5 billion. Divide by 2,500 and the largest single trade the market can take at
+      10 basis points is between roughly $280,000 and $600,000.
+    </p>
+
+    <p>
+      The average foreign-exchange yen payment is $5.4 million. So one ordinary payment, not a large
+      one, is between 9 and 19 times too big for today's XRP market to carry in a single piece at the
+      institutional standard. The average government bond trade is 36 to 77 times too big.
+    </p>
+
+    <div class="pull-quote">
+      <p>The gap is not between today's market and some future giant payment. It is between today's market and one average payment.</p>
+    </div>
+
+    <p>
+      A second comparison makes the same point from the other side. The yen side of Japan's
+      foreign-exchange settlement moves about $197 billion a day. XRP's entire daily spot volume is
+      under one percent of that. And this is one currency's settlement system, in one country.
+    </p>
+
+    <h2>What that implies for price</h2>
+
+    <p>
+      The series converts required volume into a price in one more step: divide by how much of XRP's
+      value changes hands each day (turnover), then by the number of XRP available to trade. Using the
+      Terminal's settings &mdash; 10 basis points, 5% volatility, 1% daily turnover, about 62 billion
+      XRP &mdash; here is what each measured payment asks for.
+    </p>
+
+    <div class="grid-table">
+      <div class="grid-table-head cols-4">
+        <div>One average payment</div>
+        <div>Daily volume needed</div>
+        <div>Implied price (1% turnover)</div>
+        <div>Range (1.5% to 0.3% turnover)</div>
+      </div>
+      <div class="grid-row cols-4 highlight">
+        <div class="g-name">Foreign-exchange yen, $5.4M</div>
+        <div class="g-cell" data-label="Daily volume needed">~$14 billion</div>
+        <div class="g-cell accent" data-label="Implied price">~$22</div>
+        <div class="g-cell" data-label="Range">$15 to $73</div>
+      </div>
+      <div class="grid-row cols-4">
+        <div class="g-name">Large bank transfer, $6.9M</div>
+        <div class="g-cell" data-label="Daily volume needed">~$17 billion</div>
+        <div class="g-cell accent" data-label="Implied price">~$28</div>
+        <div class="g-cell" data-label="Range">$19 to $93</div>
+      </div>
+      <div class="grid-row cols-4">
+        <div class="g-name">Central bank average, $15.8M</div>
+        <div class="g-cell" data-label="Daily volume needed">~$39 billion</div>
+        <div class="g-cell accent" data-label="Implied price">~$64</div>
+        <div class="g-cell" data-label="Range">$42 to $212</div>
+      </div>
+      <div class="grid-row cols-4">
+        <div class="g-name">Government bond trade, $21.5M</div>
+        <div class="g-cell" data-label="Daily volume needed">~$54 billion</div>
+        <div class="g-cell accent" data-label="Implied price">~$87</div>
+        <div class="g-cell" data-label="Range">$58 to $288</div>
+      </div>
+      <div class="table-note">Inputs: 10 bp tolerance, &sigma; = 5%, tradeable float &asymp; 62B XRP, &yen;157 per dollar. Model outputs under stated assumptions, not forecasts. The <a href="/terminal/" style="color:var(--accent)">Terminal</a> recalculates this table against live price, volume and exchange rate.</div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">What these numbers are, and aren't</div>
+      <p>
+        They are <em>model-implied liquidity thresholds</em>: the price at which, under the stated
+        settings, the market would be deep enough to pass one average payment in one piece. They are not
+        targets and not floors. Two of the inputs are squared, so small changes move the answer a long
+        way. Use 3% volatility instead of 5%, as Part I does for its institutional scenario, and every
+        price in the table falls by almost two thirds. Tighten the tolerance from 10 basis points to 5
+        and every price quadruples. The ticket sizes are measured. Everything to the right of them is
+        modelled.
+      </p>
+    </div>
+
+    <p>
+      One thing in that table can look inconsistent, so it is worth naming. The foreign-exchange payment
+      is 9 to 19 times too big for today's volume, yet the implied price is about 23 times today's
+      price. The two do not match because XRP currently trades more than 1% of its value each day. The
+      series assumes that ratio falls as institutions arrive and hold inventory, which is the argument
+      of <a class="inline" href="/observatory/velocity-problem/">Observatory No. 1</a>. A reader who
+      rejects that assumption should use the volume gap, not the price.
+    </p>
+
+    <h2>Why these prices are so much lower than Part I's</h2>
+
+    <p>
+      Part I's institutional scenario implies about $2,950. This table tops out below $100 at central
+      settings. Both use the same formula. The difference is the size of the payment.
+    </p>
+
+    <p>
+      Part I sizes for a <em>peak</em> ticket of $2 billion. That is roughly 370 times the average
+      foreign-exchange yen payment and about 90 times the average bond trade. An average tells you
+      nothing about the largest payment in the day, and wholesale payments are famously uneven: a great
+      many small ones and a few very large ones. The Bank of Japan's release gives totals and counts. It
+      does not give the size of the biggest payment, or how sizes are spread.
+    </p>
+
+    <p>
+      So this piece does not replace Part I's number, and it does not confirm it either. It adds a
+      second, lower rung to the same ladder. A bridge has to carry its heaviest truck, which is the
+      argument of <a class="inline" href="/blog/irreducible-ticket/">Field Note No. 6</a> and
+      <a class="inline" href="/blog/dvp-irreducible/">Field Note No. 13</a>. But it cannot carry the
+      heaviest truck until it can carry an ordinary one. The measured ticket is the ordinary one, and
+      today's market cannot carry it yet.
+    </p>
+
+    <h2>The case against reading much into this</h2>
+
+    <p>
+      Stated at full strength, because the data supports the skeptic at least as well as it supports
+      the series.
+    </p>
+
+    <ul class="plain">
+      <li>
+        <strong>Japan does not have the problem this would solve.</strong> Every flow in the table
+        already settles payment by payment, in central bank money. Bond trades already settle bond
+        against cash. The release is a picture of a system that works. Nothing in it shows a single yen
+        moving toward a public ledger or a bridge asset.
+      </li>
+      <li>
+        <strong>Nobody sends a wholesale payment through an open order book in one piece.</strong> A
+        desk would split it over time, or agree a price privately with a liquidity provider. Both cut
+        the price impact without the public market getting any deeper. The square-root law in this
+        series is a stand-in for how deep a market has to be, not a description of how a bridge desk
+        would actually quote.
+      </li>
+      <li>
+        <strong>Volume is not the same as addressable volume.</strong> The $197 billion a day of
+        foreign-exchange yen settlement is the size of the pipe, not the share that could plausibly
+        route through any new asset. This piece uses the size of one payment, which does not depend on
+        that share. Anyone who multiplies the whole flow by a price is doing something this piece does
+        not support.
+      </li>
+      <li>
+        <strong>Volume and price do not rise together automatically.</strong> The implied prices assume
+        that as XRP's price rises, the dollar value traded each day rises with it. If holders simply
+        sit tighter, it does not, and the market gets no deeper.
+      </li>
+    </ul>
+
+    <h2>What would prove this wrong</h2>
+
+    <p>
+      The useful thing about a measured input is that it can be measured again. The Bank of Japan
+      publishes this release every month. XRP's daily volume is public every day. Put the two together
+      and you get one number that either shrinks over time or does not.
+    </p>
+
+    <p>
+      Call it the <em>ticket gap</em>: the average foreign-exchange yen payment divided by the largest
+      single trade XRP's market can absorb at 10 basis points. In late November 2026 it sits between 9
+      and 19, depending on which tracker's volume you trust. If XRP is becoming settlement
+      infrastructure, that number has to fall toward 1. If it stays where it is while adoption
+      announcements pile up, the announcements are not turning into depth.
+    </p>
+
+    <div class="grid-table">
+      <div class="grid-table-head cols-3">
+        <div>What to watch</div>
+        <div>Supports the thesis if&hellip;</div>
+        <div>Weakens it if&hellip;</div>
+      </div>
+      <div class="grid-row cols-3">
+        <div class="g-name">The ticket gap (average FX yen payment &divide; largest trade XRP can absorb)</div>
+        <div class="g-cell up" data-label="Supports if">Falls quarter over quarter, toward 1</div>
+        <div class="g-cell down" data-label="Weakens if">Holds near 10 or rises as adoption claims grow</div>
+      </div>
+      <div class="grid-row cols-3">
+        <div class="g-name">How the gap closes</div>
+        <div class="g-cell up" data-label="Supports if">XRP's daily volume grows, on-ledger and at regulated venues</div>
+        <div class="g-cell down" data-label="Weakens if">It closes only because volatility assumptions are loosened</div>
+      </div>
+      <div class="grid-row cols-3">
+        <div class="g-name">Average payment size in the Bank of Japan data</div>
+        <div class="g-cell up" data-label="Supports if">Stays in today's range, so the target holds still</div>
+        <div class="g-cell down" data-label="Weakens if">Keeps growing faster than XRP's depth, as it did this year</div>
+      </div>
+      <div class="grid-row cols-3">
+        <div class="g-name">Any wholesale yen flow settling on a public ledger</div>
+        <div class="g-cell up" data-label="Supports if">A named institution does it, at any size</div>
+        <div class="g-cell down" data-label="Weakens if">Tokenized yen settlement arrives on private or central bank ledgers only</div>
+      </div>
+      <div class="table-note">The third row cuts against the series and is included for that reason. Foreign-exchange yen payment value grew 23.2% in a year while payment count grew 3.2%. A target that moves away is harder to reach than one that stands still.</div>
+    </div>
+
+    <p>
+      The question this piece leaves is narrower than the one the series usually asks. Not whether XRP
+      can carry the world's largest payments, but whether it can carry one ordinary payment from one
+      country's settlement system. Today it cannot, by about a factor of ten. That is a smaller gap than
+      Part I describes, it is measured on one side, and it will be reported here as it changes.
+    </p>
+
+    <div class="framework-ref">
+      <div class="framework-ref-label">Where this sits in the framework</div>
+      <p>
+        The square-root law and its inputs are established in <a href="/part1/">Part I</a>. Why some
+        payments cannot be split below a threshold is argued in
+        <a href="/blog/irreducible-ticket/">Field Note No. 6</a> and
+        <a href="/blog/dvp-irreducible/">Field Note No. 13</a>. Why turnover is expected to fall as
+        institutions arrive is the subject of
+        <a href="/observatory/velocity-problem/">Observatory No. 1</a>. The live version of the tables
+        in this piece is on the <a href="/terminal/">Settlement Terminal</a>, under &ldquo;Observed
+        wholesale tickets.&rdquo;
+      </p>
+    </div>
+
+    <div class="sources">
+      <div class="sources-label">Sources</div>
+      <ol>
+        <li>Bank of Japan, Payment and Settlement Systems Department. <em>Payment and Settlement Statistics (October 2026)</em>, released 30 November 2026 (<a href="https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf">boj.or.jp</a>). Table 1-1 (settlement via BOJ current accounts), Table 2-2 (large-value transactions in the Zengin System), the Foreign Exchange Yen Clearing System table, and Table 3-1 (JGB settlement in the book-entry system). All figures are daily averages for October 2026.</li>
+        <li>XRP daily spot volume, second half of November 2026: Coinglass ($698 million, 15 November) and CoinGecko (about $1.3 to $1.5 billion, retrieved 30 November). XRP price near $0.94 on 28 November 2026. Tradeable supply of about 62 billion XRP per CoinGecko.</li>
+        <li>Dollar-yen exchange rate of about &yen;157, mid-market, late November 2026.</li>
+        <li>Square-root market impact, the $2B institutional scenario, the 10 bp benchmark and the ~$2,950 figure: <a href="/part1/">Part I</a> and <a href="/part2/">Part II</a> of this series.</li>
+      </ol>
+    </div>
+
+    <p class="closing-line">XRP is not being valued. <em>It is being sized.</em></p>
+
+    <div class="disclaimer">
+      This is not financial advice. This Observatory piece applies the square-root law used throughout
+      this series to payment sizes computed from the Bank of Japan's Payment and Settlement Statistics
+      for October 2026. The Bank of Japan's release contains no commentary and makes no reference to
+      XRP, tokenization, or atomic settlement; the comparison is the author's own. Average payment
+      sizes are computed as daily value divided by daily number of transactions and say nothing about
+      the largest payments. All dollar figures depend on stated assumptions (10 bp slippage tolerance,
+      5% daily volatility, 1.0% daily turnover, roughly 62B XRP tradeable float, about &yen;157 per
+      dollar) and change when those assumptions change. XRP volume figures vary by tracker and are
+      given as a range. Do your own research.
+    </div>
+
+    <div class="post-footer">
+      <div class="post-footer-label">Continue reading</div>
+      <div class="post-footer-links">
+        <a class="footer-link primary" href="/terminal/">Settlement Terminal — these tables, live.</a>
+        <a class="footer-link" href="/part1/">Part I — XRP is not being valued. It is being sized.</a>
+        <a class="footer-link" href="/observatory/thick-market-effect/">Observatory No. 4 — The thick-market effect has a formula.</a>
+        <a class="footer-link" href="/blog/dvp-irreducible/">Field Note No. 13 — The leg that cannot move first.</a>
+        <a class="footer-link" href="/">All articles</a>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>XRP Valuation Series &nbsp;·&nbsp; The Observatory</div>
+    <div>FutureXRP &nbsp;·&nbsp; @the5blairs</div>
+  </div>
+</footer>
+
+</body>
+</html>

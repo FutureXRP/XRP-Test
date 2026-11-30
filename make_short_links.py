@@ -34,6 +34,7 @@ OBSERVATORY = [
     (2, "tokenization-ceiling", "The Success That Could Become the Ceiling"),
     (3, "plumbing-paper",       "The Plumbing Paper"),
     (4, "thick-market-effect",  "The Thick-Market Effect Has a Formula"),
+    (5, "measured-ticket",      "The Measured Ticket"),
 ]
 
 TEMPLATE = """<!DOCTYPE html>

@@ -573,35 +573,6 @@ a { color: inherit; text-decoration: none; }
     <strong>Settlement stack table:</strong> Scenarios and parameters aligned exactly with the <a href="https://xrpvaluation.info/calculator/">calculator page</a>. Formula: Required price = peakTicket × (σ ÷ tol)² ÷ turnover ÷ circulating supply. Central estimate uses 1% daily turnover (hybrid OTC/public execution, mid-case from Part I). Range: low bound at 1.5% turnover, high bound at 0.3% turnover (deep OTC). Each scenario uses its own volatility and tolerance as shown in the calculator. Updates with live price and supply every 60 seconds. Source: <a href="https://xrpvaluation.info/part4/">Part IV</a> · <a href="https://xrpvaluation.info/part5/">Part V</a>.
   </div>
 
-  <!-- OBSERVED WHOLESALE TICKETS · BANK OF JAPAN -->
-  <div class="sub-section-head">
-    Observed wholesale tickets · Bank of Japan
-    <span class="sub-badge">Measured · <span id="boj-period">—</span> · 3–5bp FX tolerance · 5% volatility · 1% turnover</span>
-  </div>
-
-  <div class="stack-wrap">
-    <table class="stack-table" id="boj-table">
-      <thead>
-        <tr>
-          <th style="text-align:left">Yen flow</th>
-          <th>Average ticket</th>
-          <th>vs. capacity now · 5bp</th>
-          <th>Required price · 5bp</th>
-          <th style="text-align:left;padding-left:16px">Gap</th>
-        </tr>
-      </thead>
-      <tbody id="boj-tbody">
-        <tr><td colspan="5" class="loading-text" style="padding:16px 0">Calculating…</td></tr>
-      </tbody>
-    </table>
-    <div class="stack-live-note">USD/JPY: <span id="boj-fx">—</span> &nbsp;·&nbsp; Estimated capacity now: <span id="boj-capacity">—</span> &nbsp;·&nbsp; Ticket sizes are measured monthly; everything to the right of them is modelled</div>
-  </div>
-
-  <div class="method-note">
-    <strong>Observed tickets:</strong> The scenarios above use round peak-ticket figures. This table uses measured ones. Each row is a real Japanese wholesale payment flow, taken from the Bank of Japan's monthly <a href="https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf">Payment and Settlement Statistics</a>. Average ticket = daily value ÷ daily number of transactions, converted to dollars at the live USD/JPY rate. Tolerance here is 3–5bp, not the 10bp used for the headline figure at the top of this section: wholesale foreign exchange executes inside 5bp (see <a href="https://xrpvaluation.info/part5/">Part V</a>, which sets 3.5bp as its strictest standard), and a bridge that costs more than the route it replaces will not be used. The main figure in each cell is at 5bp; the line under it is at 3bp. "vs. capacity now" divides the ticket by the model's estimate of the order size today's live volume could take in over a day at that tolerance, so 50× means the market would need to be fifty times deeper to accommodate one average-sized payment. That capacity is a model estimate with the impact coefficient set to 1, not a measured execution limit. Required price uses the same formula as the scenario table — ticket × (σ ÷ tol)² ÷ turnover ÷ circulating supply — at 5% volatility and 1% central turnover. Across the scenario table's turnover range (1.5%–0.3%), each price runs from two thirds of the figure shown to about 3.3 times it.<br><br>
-    <strong>What this does not show:</strong> these are averages, not the largest payments and not the typical one — the release gives totals and counts, not a size distribution, so the biggest single transfers are many times larger and most individual transfers are smaller than the average. The JGB row is at face value. Every figure describes the existing system: nothing in the release indicates any of this flow is moving to atomic settlement, and Japan already settles these payments gross, with delivery-versus-payment, in central bank money. The table measures how big the tickets are; it is not evidence that they will migrate. Walked through in <a href="https://xrpvaluation.info/observatory/measured-ticket/">Observatory No. 5</a>.
-  </div>
-
   <div class="stat-grid">
     <div class="stat-cell">
       <div class="stat-label">XRP price (live)</div>
@@ -795,10 +766,6 @@ a { color: inherit; text-decoration: none; }
 
 <script>
 let livePrice = null, liveVolume = null, liveMcap = null, liveSupply = null;
-// USD/JPY for the Bank of Japan ticket table. Starts at a dated fallback and is
-// replaced by the live cross rate on the first successful fetch.
-const USDJPY_FALLBACK = 157;   // approximate rate, late November 2026
-let liveUsdJpy = USDJPY_FALLBACK, usdJpyIsLive = false;
 
 function fmtUSD(n) {
   if (n >= 1e12) return '$' + (n/1e12).toFixed(2) + 'T';
@@ -821,7 +788,7 @@ function fmtPct(n, d=1) { return (n*100).toFixed(d) + '%'; }
 
 async function fetchPrice() {
   try {
-    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ripple&vs_currencies=usd,jpy&include_24hr_vol=true&include_market_cap=true&include_24hr_change=true', {cache:'no-store'});
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ripple&vs_currencies=usd&include_24hr_vol=true&include_market_cap=true&include_24hr_change=true', {cache:'no-store'});
     if (!r.ok) throw new Error();
     const d = await r.json();
     const xrp = d.ripple;
@@ -832,9 +799,6 @@ async function fetchPrice() {
     // Deriving it as mcap / price is mathematically equivalent and accurate
     // to within rounding on CoinGecko's end. No cleaner option on this endpoint.
     liveSupply = liveMcap / livePrice;
-    // USD/JPY implied by the same response (XRP in yen ÷ XRP in dollars).
-    // Keeps the last good value if the yen quote is missing.
-    if (xrp.jpy > 0 && xrp.usd > 0) { liveUsdJpy = xrp.jpy / xrp.usd; usdJpyIsLive = true; }
     const chg  = xrp.usd_24h_change;
 
     // Price strip
@@ -960,7 +924,6 @@ function updateReflexivity() {
 
   updateStackTable();
   updateSensitivityTable();
-  updateBojTickets(sigma);
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -1089,123 +1052,6 @@ function updateStackTable() {
     </tr>
     <tr>
       <td colspan="5" style="padding:0 0 14px;font-family:var(--display);font-style:italic;font-size:15px;color:var(--ink-medium);border-bottom:1px solid var(--rule)">${layer.note}</td>
-    </tr>`;
-  }).join('');
-}
-
-// ─────────────────────────────────────────────────────────────────
-// OBSERVED WHOLESALE TICKETS — Bank of Japan, Payment and Settlement
-// Statistics (monthly). Measured ticket sizes fed through the same
-// Gate 2 formula as the scenario table above.
-//
-// TO UPDATE EACH MONTH: change `period`, `released`, `url`, and the
-// `count` / `valueYen` pair on each row. Everything else is computed.
-//   count    = daily average number of transactions
-//   valueYen = daily average value, in yen
-// Row figures are the last (latest-month) line of each table. Each was
-// cross-checked by reproducing the printed year-on-year change from the
-// year-earlier line of the same table.
-//   BOJ-NET total      — Table 1-1 (cases, trillion yen)
-//   FX yen clearing    — Table 3   (cases, 100 million yen)
-//   Zengin large-value — Table 2-2 (cases, 100 million yen)
-//   JGB DVP            — Table 3-1 (cases, 100 million yen, face value)
-// ─────────────────────────────────────────────────────────────────
-const BOJ_TICKETS = {
-  period:   'October 2026',
-  released: '2026-11-30',
-  url:      'https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf',
-  rows: [
-    {
-      name:     'Foreign exchange yen clearing',
-      desc:     'The yen side of currency trades · the cross-border flow',
-      count:    36293,
-      valueYen: 309198e8,
-    },
-    {
-      name:     'Zengin large-value transfers',
-      desc:     'Bank transfers of ¥100 million or more',
-      count:    12999,
-      valueYen: 140534e8,
-    },
-    {
-      name:     'All BOJ-NET funds transfers',
-      desc:     'Everything settled across accounts at the central bank',
-      count:    94104,
-      valueYen: 233.0e12,
-    },
-    {
-      name:     'Government bond trades (JGB DVP)',
-      desc:     'Bond delivered against payment · face value',
-      count:    30382,
-      valueYen: 1023767e8,
-    },
-  ],
-};
-
-function fmtYen(n) {
-  if (n >= 1e12) return '¥' + (n/1e12).toFixed(1) + 'T';
-  if (n >= 1e9)  return '¥' + (n/1e9).toFixed(2) + 'B';
-  return '¥' + Math.round(n/1e6).toLocaleString() + 'M';
-}
-
-// Wholesale FX executes inside 5bp, so this table uses its own tolerance band
-// rather than the 10bp institutional benchmark of the headline figure.
-const BOJ_TOL_MAIN   = 0.0005;   // 5bp — main figure
-const BOJ_TOL_STRICT = 0.0003;   // 3bp — line under it
-
-function updateBojTickets(sigma) {
-  if (!livePrice || !liveSupply || !liveVolume) return;
-  const capMain   = liveVolume * Math.pow(BOJ_TOL_MAIN   / sigma, 2);
-  const capStrict = liveVolume * Math.pow(BOJ_TOL_STRICT / sigma, 2);
-
-  document.getElementById('boj-period').textContent   = BOJ_TICKETS.period;
-  document.getElementById('boj-fx').textContent       = '¥' + liveUsdJpy.toFixed(1) + (usdJpyIsLive ? ' (live)' : ' (fallback)');
-  document.getElementById('boj-capacity').textContent = fmtTicket(capMain) + ' at 5bp · ' + fmtTicket(capStrict) + ' at 3bp';
-
-  const fmtR = n => n >= 10000
-    ? '$' + Math.round(n/1000) + 'K'
-    : n >= 1000
-      ? '$' + (n/1000).toFixed(1) + 'K'
-      : n >= 10 ? '$' + n.toFixed(0) : '$' + n.toFixed(2);
-  const fmtX = m => m >= 100 ? Math.round(m) + '×' : m.toFixed(1) + '×';
-
-  document.getElementById('boj-tbody').innerHTML = BOJ_TICKETS.rows.map(row => {
-    const ticketYen = row.valueYen / row.count;
-    const ticketUsd = ticketYen / liveUsdJpy;
-    const central   = calcStackPrice({ peakTicket: ticketUsd, sigma, tol: BOJ_TOL_MAIN   }, TURNOVER_MID, liveSupply);
-    const strict    = calcStackPrice({ peakTicket: ticketUsd, sigma, tol: BOJ_TOL_STRICT }, TURNOVER_MID, liveSupply);
-    const depthGap  = ticketUsd / capMain;      // how many times deeper today's market must be
-    const depthGapS = ticketUsd / capStrict;
-    const multiple  = central / livePrice;      // required price ÷ live price
-
-    let gapClass, gapText;
-    if      (multiple <= 1)    { gapClass='gap-live';     gapText='✓ Within range now'; }
-    else if (multiple <= 20)   { gapClass='gap-near';     gapText=multiple.toFixed(1) + '× price needed'; }
-    else if (multiple <= 200)  { gapClass='gap-mid';      gapText=multiple.toFixed(0) + '× price needed'; }
-    else if (multiple <= 5000) { gapClass='gap-far';      gapText=Math.round(multiple) + '× price needed'; }
-    else                       { gapClass='gap-frontier'; gapText=(multiple/1000).toFixed(1) + 'K× price needed'; }
-
-    const priceColor = multiple <= 1 ? 'var(--green)' : 'var(--accent)';
-
-    return `<tr>
-      <td>
-        <span class="stack-layer-name">${row.name}</span>
-        <span class="stack-layer-desc">${row.desc}</span>
-        <span class="stack-layer-desc" style="margin-top:3px;font-style:italic">${row.count.toLocaleString()} payments a day · ${fmtYen(row.valueYen)} a day</span>
-      </td>
-      <td style="text-align:right;white-space:nowrap">
-        <span class="stack-price">${fmtTicket(ticketUsd)}</span>
-        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px">${fmtYen(ticketYen)}</span>
-      </td>
-      <td style="text-align:right;white-space:nowrap">
-        <span class="stack-multiple">${depthGap <= 1 ? '✓ fits' : fmtX(depthGap) + ' too large'}</span>
-        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px">at 3bp: ${depthGapS <= 1 ? 'fits' : fmtX(depthGapS)}</span>
-      </td>
-      <td style="text-align:right">
-        <span class="stack-price" style="color:${priceColor}">${fmtR(central)}</span>
-        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px;white-space:nowrap">at 3bp: ${fmtR(strict)}</span>
-      </td>
-      <td style="padding-left:16px;white-space:nowrap"><span class="stack-gap ${gapClass}">${gapText}</span></td>
     </tr>`;
   }).join('');
 }

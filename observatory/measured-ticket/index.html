@@ -299,16 +299,15 @@
     <p>
       The series' core tool is the square-root law of market impact. In plain terms: how far a trade
       moves the price depends on how big the trade is compared with how much the market trades in a day.
-      Turn that around and it tells you the largest single trade a market can absorb before the price
-      moves more than a buyer will accept.
+      Turn that around and it gives an estimate of the size of order a market could take in over a day while keeping the price move inside a set tolerance, under the model's assumptions.
     </p>
 
     <div class="math-block">
       <div class="math-label">The square-root law, turned around</div>
-      <div class="math-line">largest ticket = <span class="var">V</span> &times; (tolerance / <span class="var">&sigma;</span>)&sup2;</div>
-      <div class="math-line">at 5 bp and 5%: largest ticket = <span class="var">V</span> &divide; 10,000</div>
-      <div class="math-line">at 3 bp and 5%: largest ticket = <span class="var">V</span> &divide; 27,800</div>
-      <div class="math-note">V = daily traded volume &middot; &sigma; = daily volatility &middot; tolerance = the slippage an institution will accept. 5% is roughly XRP's daily volatility today.</div>
+      <div class="math-line">ticket capacity = <span class="var">V</span> &times; (tolerance / <span class="var">&sigma;</span>)&sup2;</div>
+      <div class="math-line">at 5 bp and 5%: ticket capacity = <span class="var">V</span> &divide; 10,000</div>
+      <div class="math-line">at 3 bp and 5%: ticket capacity = <span class="var">V</span> &divide; 27,800</div>
+      <div class="math-note">V = daily traded volume &middot; &sigma; = daily volatility &middot; tolerance = the slippage an institution will accept. 5% is roughly XRP's daily volatility today. The formula sets the impact coefficient to 1, as the series does throughout. That is an assumption; it has not been calibrated against XRP execution data.</div>
     </div>
 
     <p>
@@ -321,20 +320,19 @@
 
     <p>
       In the second half of November 2026, trackers put XRP's daily spot volume somewhere between about
-      $0.7 billion and $1.5 billion. At 5 basis points, the largest single trade that market can take
-      is between roughly $70,000 and $150,000. At 3 basis points it is between roughly $25,000 and
-      $55,000.
+      $0.7 billion and $1.5 billion. At 5 basis points, the model's estimate of that market's ticket capacity is between roughly $70,000 and $150,000. At 3 basis points it is between roughly $25,000 and $55,000.
     </p>
 
     <p>
-      The average foreign-exchange yen payment is $5.4 million. So one ordinary payment, not a large
-      one, is between 36 and 78 times too big for today's XRP market to carry in a single piece at
-      5 basis points, and between 100 and 215 times too big at 3. The average government bond trade is
-      roughly 140 to 850 times too big across the same range.
+      The average foreign-exchange yen payment is $5.4 million. So one average-sized payment is between 36 and 78 times larger than today's XRP market could accommodate at 5 basis points, and between 100 and 215 times larger at 3. The average government bond trade is roughly 140 to 850 times larger across the same range.
+    </p>
+
+    <p>
+      These capacity figures are estimates, not measured limits. The square-root law was observed on large orders worked into a market over hours, not on single trades dropped onto an order book at once. Nobody has tested what XRP's market can actually absorb at these sizes. The figures say what the model implies, and an order sent all at once would probably do worse.
     </p>
 
     <div class="pull-quote">
-      <p>The gap is not between today's market and some future giant payment. It is between today's market and one average payment.</p>
+      <p>The gap is not between today's market and some future giant payment. It is between today's market and one average-sized payment.</p>
     </div>
 
     <p>
@@ -347,8 +345,7 @@
 
     <p>
       The series converts required volume into a price in one more step: divide by how much of XRP's
-      value changes hands each day (turnover), then by the number of XRP available to trade. Using 5%
-      volatility, 1% daily turnover and about 62 billion XRP, here is what each measured payment asks
+      value changes hands each day (turnover), then by the number of XRP in circulation. Using 5% volatility, 1% daily turnover and about 62 billion XRP in circulation, here is what each measured payment asks
       for at both ends of the 3 to 5 basis point range.
     </p>
 
@@ -383,14 +380,14 @@
         <div class="g-cell accent" data-label="Price at 5 bp">~$346</div>
         <div class="g-cell accent" data-label="Price at 3 bp">~$962</div>
       </div>
-      <div class="table-note">Inputs: &sigma; = 5%, 1.0% daily turnover, tradeable float &asymp; 62B XRP, &yen;157 per dollar. At the series' turnover range (1.5% down to 0.3%), each price runs from two thirds of the figure shown to about 3.3 times it. Model outputs under stated assumptions, not forecasts. The <a href="/terminal/" style="color:var(--accent)">Terminal</a> recalculates this table against live price, volume and exchange rate.</div>
+      <div class="table-note">Inputs: &sigma; = 5%, 1.0% daily turnover, circulating supply &asymp; 62B XRP, &yen;157 per dollar, impact coefficient of 1. The series treats the float actually available to trade as smaller than circulating supply; a smaller float raises every price in proportion. At the series' turnover range (1.5% down to 0.3%), each price runs from two thirds of the figure shown to about 3.3 times it. Model outputs under stated assumptions, not forecasts. The <a href="/terminal/" style="color:var(--accent)">Terminal</a> recalculates this table against live price, volume and exchange rate.</div>
     </div>
 
     <div class="callout">
       <div class="callout-label">What these numbers are, and aren't</div>
       <p>
         They are <em>model-implied liquidity thresholds</em>: the price at which, under the stated
-        settings, the market would be deep enough to pass one average payment in one piece. They are not
+        settings, the market would be deep enough to take in one average-sized payment within a day. They are not
         targets and not floors. Two of the inputs are squared, so small changes move the answer a long
         way. Moving from 5 basis points to 3 nearly triples every price, as the table shows. Use the
         series' general 10 basis point benchmark instead and every price is a quarter of the 5 basis
@@ -422,8 +419,7 @@
     <p>
       Part I sizes for a <em>peak</em> ticket of $2 billion. That is roughly 370 times the average
       foreign-exchange yen payment and about 90 times the average bond trade. An average tells you
-      nothing about the largest payment in the day, and wholesale payments are famously uneven: a great
-      many small ones and a few very large ones. The Bank of Japan's release gives totals and counts. It
+      nothing about the largest payment in the day, and wholesale payments are famously uneven: a great many small ones and a few very large ones. That cuts both ways: the largest payments are far bigger than the average, and most individual payments are smaller than it. The Bank of Japan's release gives totals and counts. It
       does not give the size of the biggest payment, or how sizes are spread.
     </p>
 
@@ -432,7 +428,7 @@
       second, lower rung to the same ladder. A bridge has to carry its heaviest truck, which is the
       argument of <a class="inline" href="/blog/irreducible-ticket/">Field Note No. 6</a> and
       <a class="inline" href="/blog/dvp-irreducible/">Field Note No. 13</a>. But it cannot carry the
-      heaviest truck until it can carry an ordinary one. The measured ticket is the ordinary one, and
+      heaviest truck until it can carry an average-sized one. The measured ticket is the average-sized one, and
       today's market cannot carry it yet.
     </p>
 
@@ -451,11 +447,13 @@
         moving toward a public ledger or a bridge asset.
       </li>
       <li>
-        <strong>Nobody sends a wholesale payment through an open order book in one piece.</strong> A
-        desk would split it over time, or agree a price privately with a liquidity provider. Both cut
-        the price impact without the public market getting any deeper. The square-root law in this
-        series is a stand-in for how deep a market has to be, not a description of how a bridge desk
-        would actually quote.
+        <strong>The capacity figure is a model estimate, and desks have other routes.</strong> The square-root law already assumes an order is worked into the market over the day, so splitting a payment within the day does not beat it. Spreading the buying across several days does, and so does agreeing a price privately with a liquidity provider. Both lower the cost without the public market getting any deeper. The law in this series is a stand-in for how deep a market has to be, not a description of how a bridge desk would actually quote.
+      </li>
+      <li>
+        <strong>Settling at once does not mean buying at once.</strong> An institution could build up XRP slowly over weeks and then settle a large payment in a single step. The payment cannot be split, but the buying that funds it can. <a class="inline" href="/blog/jit-sourcing/">Field Note No. 1</a> and <a class="inline" href="/blog/dvp-irreducible/">Field Note No. 13</a> take up this objection. The series' answer is that XRP held in advance is XRP taken out of circulation, which is a different mechanism from the one measured here.
+      </li>
+      <li>
+        <strong>An average is not a typical payment.</strong> Wholesale payments are lopsided, so most individual payments are smaller than the average. A market that cannot carry the average may still carry most payments by count. The release cannot settle this, because it gives no breakdown by size.
       </li>
       <li>
         <strong>Volume is not the same as addressable volume.</strong> The $197 billion a day of
@@ -480,10 +478,8 @@
     </p>
 
     <p>
-      Call it the <em>ticket gap</em>: the average foreign-exchange yen payment divided by the largest
-      single trade XRP's market can absorb at 5 basis points. In late November 2026 it sits between 36
-      and 78, depending on which tracker's volume you trust, and roughly three times higher at 3 basis
-      points. If XRP is becoming settlement
+      Call it the <em>ticket gap</em>: the average foreign-exchange yen payment divided by the model's estimate of XRP's ticket capacity at 5 basis points. In late November 2026 it sits between 36
+      and 78, depending on which tracker's volume you trust, and roughly three times higher at 3 basis points. From the next reading on, this series will compute it from XRP's average daily spot volume over the trailing 30 days, taken from one named source, so that a single unusual day cannot move it. This first reading uses a range across two trackers instead. If XRP is becoming settlement
       infrastructure, that number has to fall toward 1. If it stays where it is while adoption
       announcements pile up, the announcements are not turning into depth.
     </p>
@@ -495,7 +491,7 @@
         <div>Weakens it if&hellip;</div>
       </div>
       <div class="grid-row cols-3">
-        <div class="g-name">The ticket gap (average FX yen payment &divide; largest trade XRP can absorb)</div>
+        <div class="g-name">The ticket gap (average FX yen payment &divide; XRP's estimated ticket capacity)</div>
         <div class="g-cell up" data-label="Supports if">Falls quarter over quarter, toward 1</div>
         <div class="g-cell down" data-label="Weakens if">Holds where it is or rises as adoption claims grow</div>
       </div>
@@ -519,8 +515,7 @@
 
     <p>
       The question this piece leaves is narrower than the one the series usually asks. Not whether XRP
-      can carry the world's largest payments, but whether it can carry one ordinary payment from one
-      country's settlement system. Today it cannot, by a factor of roughly 40 to 200. That is a smaller gap than
+      can carry the world's largest payments, but whether it can carry one average-sized payment from one country's settlement system. Today it cannot, by a factor of roughly 40 to 200. That is a smaller gap than
       Part I describes, it is measured on one side, and it will be reported here as it changes.
     </p>
 
@@ -555,9 +550,8 @@
       this series to payment sizes computed from the Bank of Japan's Payment and Settlement Statistics
       for October 2026. The Bank of Japan's release contains no commentary and makes no reference to
       XRP, tokenization, or atomic settlement; the comparison is the author's own. Average payment
-      sizes are computed as daily value divided by daily number of transactions and say nothing about
-      the largest payments. All dollar figures depend on stated assumptions (3 to 5 bp slippage tolerance,
-      5% daily volatility, 1.0% daily turnover, roughly 62B XRP tradeable float, about &yen;157 per
+      sizes are computed as daily value divided by daily number of transactions and say nothing about the largest payments or the typical one. Capacity figures are model estimates, not demonstrated execution limits. All dollar figures depend on stated assumptions (3 to 5 bp slippage tolerance,
+      5% daily volatility, 1.0% daily turnover, roughly 62B XRP circulating supply, an impact coefficient of 1, about &yen;157 per
       dollar) and change when those assumptions change. XRP volume figures vary by tracker and are
       given as a range. Do your own research.
     </div>

@@ -306,20 +306,31 @@
     <div class="math-block">
       <div class="math-label">The square-root law, turned around</div>
       <div class="math-line">largest ticket = <span class="var">V</span> &times; (tolerance / <span class="var">&sigma;</span>)&sup2;</div>
-      <div class="math-line">at 10 bp and 5%: largest ticket = <span class="var">V</span> &divide; 2,500</div>
-      <div class="math-note">V = daily traded volume &middot; &sigma; = daily volatility &middot; tolerance = the slippage an institution will accept. 10 basis points is the series' institutional benchmark; 5% is roughly XRP's daily volatility today. These are the same settings the Terminal uses for its headline capacity figure.</div>
+      <div class="math-line">at 5 bp and 5%: largest ticket = <span class="var">V</span> &divide; 10,000</div>
+      <div class="math-line">at 3 bp and 5%: largest ticket = <span class="var">V</span> &divide; 27,800</div>
+      <div class="math-note">V = daily traded volume &middot; &sigma; = daily volatility &middot; tolerance = the slippage an institution will accept. 5% is roughly XRP's daily volatility today.</div>
     </div>
 
     <p>
+      The tolerance is the input that matters most here, so it needs a reason. Much of this series uses
+      10 basis points as its general institutional benchmark. Wholesale foreign exchange is tighter than
+      that. Banks moving yen against dollars work inside 3 to 5 basis points, and a bridge that costs
+      more than the route it replaces will not be used. So this piece uses 3 to 5, which is also where
+      <a class="inline" href="/part5/">Part V</a> puts its strictest standard, at 3.5.
+    </p>
+
+    <p>
       In the second half of November 2026, trackers put XRP's daily spot volume somewhere between about
-      $0.7 billion and $1.5 billion. Divide by 2,500 and the largest single trade the market can take at
-      10 basis points is between roughly $280,000 and $600,000.
+      $0.7 billion and $1.5 billion. At 5 basis points, the largest single trade that market can take
+      is between roughly $70,000 and $150,000. At 3 basis points it is between roughly $25,000 and
+      $55,000.
     </p>
 
     <p>
       The average foreign-exchange yen payment is $5.4 million. So one ordinary payment, not a large
-      one, is between 9 and 19 times too big for today's XRP market to carry in a single piece at the
-      institutional standard. The average government bond trade is 36 to 77 times too big.
+      one, is between 36 and 78 times too big for today's XRP market to carry in a single piece at
+      5 basis points, and between 100 and 215 times too big at 3. The average government bond trade is
+      roughly 140 to 850 times too big across the same range.
     </p>
 
     <div class="pull-quote">
@@ -336,43 +347,43 @@
 
     <p>
       The series converts required volume into a price in one more step: divide by how much of XRP's
-      value changes hands each day (turnover), then by the number of XRP available to trade. Using the
-      Terminal's settings &mdash; 10 basis points, 5% volatility, 1% daily turnover, about 62 billion
-      XRP &mdash; here is what each measured payment asks for.
+      value changes hands each day (turnover), then by the number of XRP available to trade. Using 5%
+      volatility, 1% daily turnover and about 62 billion XRP, here is what each measured payment asks
+      for at both ends of the 3 to 5 basis point range.
     </p>
 
     <div class="grid-table">
       <div class="grid-table-head cols-4">
         <div>One average payment</div>
-        <div>Daily volume needed</div>
-        <div>Implied price (1% turnover)</div>
-        <div>Range (1.5% to 0.3% turnover)</div>
+        <div>Daily volume needed (5 bp to 3 bp)</div>
+        <div>Implied price at 5 bp</div>
+        <div>Implied price at 3 bp</div>
       </div>
       <div class="grid-row cols-4 highlight">
         <div class="g-name">Foreign-exchange yen, $5.4M</div>
-        <div class="g-cell" data-label="Daily volume needed">~$14 billion</div>
-        <div class="g-cell accent" data-label="Implied price">~$22</div>
-        <div class="g-cell" data-label="Range">$15 to $73</div>
+        <div class="g-cell" data-label="Daily volume needed">~$54B to ~$151B</div>
+        <div class="g-cell accent" data-label="Price at 5 bp">~$88</div>
+        <div class="g-cell accent" data-label="Price at 3 bp">~$243</div>
       </div>
       <div class="grid-row cols-4">
         <div class="g-name">Large bank transfer, $6.9M</div>
-        <div class="g-cell" data-label="Daily volume needed">~$17 billion</div>
-        <div class="g-cell accent" data-label="Implied price">~$28</div>
-        <div class="g-cell" data-label="Range">$19 to $93</div>
+        <div class="g-cell" data-label="Daily volume needed">~$69B to ~$191B</div>
+        <div class="g-cell accent" data-label="Price at 5 bp">~$111</div>
+        <div class="g-cell accent" data-label="Price at 3 bp">~$309</div>
       </div>
       <div class="grid-row cols-4">
         <div class="g-name">Central bank average, $15.8M</div>
-        <div class="g-cell" data-label="Daily volume needed">~$39 billion</div>
-        <div class="g-cell accent" data-label="Implied price">~$64</div>
-        <div class="g-cell" data-label="Range">$42 to $212</div>
+        <div class="g-cell" data-label="Daily volume needed">~$158B to ~$438B</div>
+        <div class="g-cell accent" data-label="Price at 5 bp">~$254</div>
+        <div class="g-cell accent" data-label="Price at 3 bp">~$707</div>
       </div>
       <div class="grid-row cols-4">
         <div class="g-name">Government bond trade, $21.5M</div>
-        <div class="g-cell" data-label="Daily volume needed">~$54 billion</div>
-        <div class="g-cell accent" data-label="Implied price">~$87</div>
-        <div class="g-cell" data-label="Range">$58 to $288</div>
+        <div class="g-cell" data-label="Daily volume needed">~$215B to ~$596B</div>
+        <div class="g-cell accent" data-label="Price at 5 bp">~$346</div>
+        <div class="g-cell accent" data-label="Price at 3 bp">~$962</div>
       </div>
-      <div class="table-note">Inputs: 10 bp tolerance, &sigma; = 5%, tradeable float &asymp; 62B XRP, &yen;157 per dollar. Model outputs under stated assumptions, not forecasts. The <a href="/terminal/" style="color:var(--accent)">Terminal</a> recalculates this table against live price, volume and exchange rate.</div>
+      <div class="table-note">Inputs: &sigma; = 5%, 1.0% daily turnover, tradeable float &asymp; 62B XRP, &yen;157 per dollar. At the series' turnover range (1.5% down to 0.3%), each price runs from two thirds of the figure shown to about 3.3 times it. Model outputs under stated assumptions, not forecasts. The <a href="/terminal/" style="color:var(--accent)">Terminal</a> recalculates this table against live price, volume and exchange rate.</div>
     </div>
 
     <div class="callout">
@@ -381,27 +392,31 @@
         They are <em>model-implied liquidity thresholds</em>: the price at which, under the stated
         settings, the market would be deep enough to pass one average payment in one piece. They are not
         targets and not floors. Two of the inputs are squared, so small changes move the answer a long
-        way. Use 3% volatility instead of 5%, as Part I does for its institutional scenario, and every
-        price in the table falls by almost two thirds. Tighten the tolerance from 10 basis points to 5
-        and every price quadruples. The ticket sizes are measured. Everything to the right of them is
-        modelled.
+        way. Moving from 5 basis points to 3 nearly triples every price, as the table shows. Use the
+        series' general 10 basis point benchmark instead and every price is a quarter of the 5 basis
+        point column. Use 3% volatility instead of 5%, as Part I does for its institutional scenario,
+        and every price falls by almost two thirds. The ticket sizes are measured. Everything to the
+        right of them is modelled.
       </p>
     </div>
 
     <p>
-      One thing in that table can look inconsistent, so it is worth naming. The foreign-exchange payment
-      is 9 to 19 times too big for today's volume, yet the implied price is about 23 times today's
-      price. The two do not match because XRP currently trades more than 1% of its value each day. The
-      series assumes that ratio falls as institutions arrive and hold inventory, which is the argument
-      of <a class="inline" href="/observatory/velocity-problem/">Observatory No. 1</a>. A reader who
+      One thing in that table can look inconsistent, so it is worth naming. At 5 basis points the
+      foreign-exchange payment is 36 to 78 times too big for today's volume, yet the implied price is
+      about 93 times today's price. The two do not match because XRP currently trades more than 1% of
+      its value each day. The series assumes that ratio falls as institutions arrive and hold
+      inventory, which is the argument of
+      <a class="inline" href="/observatory/velocity-problem/">Observatory No. 1</a>. A reader who
       rejects that assumption should use the volume gap, not the price.
     </p>
 
     <h2>Why these prices are so much lower than Part I's</h2>
 
     <p>
-      Part I's institutional scenario implies about $2,950. This table tops out below $100 at central
-      settings. Both use the same formula. The main difference is the size of the payment.
+      Part I's institutional scenario implies about $2,950. This table runs from about $90 to about
+      $350 at 5 basis points, and reaches about $960 at 3. Both use the same formula. The main
+      difference is the size of the payment, partly offset here by a tighter tolerance and a higher
+      volatility than Part I's scenario uses.
     </p>
 
     <p>
@@ -466,8 +481,9 @@
 
     <p>
       Call it the <em>ticket gap</em>: the average foreign-exchange yen payment divided by the largest
-      single trade XRP's market can absorb at 10 basis points. In late November 2026 it sits between 9
-      and 19, depending on which tracker's volume you trust. If XRP is becoming settlement
+      single trade XRP's market can absorb at 5 basis points. In late November 2026 it sits between 36
+      and 78, depending on which tracker's volume you trust, and roughly three times higher at 3 basis
+      points. If XRP is becoming settlement
       infrastructure, that number has to fall toward 1. If it stays where it is while adoption
       announcements pile up, the announcements are not turning into depth.
     </p>
@@ -481,12 +497,12 @@
       <div class="grid-row cols-3">
         <div class="g-name">The ticket gap (average FX yen payment &divide; largest trade XRP can absorb)</div>
         <div class="g-cell up" data-label="Supports if">Falls quarter over quarter, toward 1</div>
-        <div class="g-cell down" data-label="Weakens if">Holds near 10 or rises as adoption claims grow</div>
+        <div class="g-cell down" data-label="Weakens if">Holds where it is or rises as adoption claims grow</div>
       </div>
       <div class="grid-row cols-3">
         <div class="g-name">How the gap closes</div>
         <div class="g-cell up" data-label="Supports if">XRP's daily volume grows, on-ledger and at regulated venues</div>
-        <div class="g-cell down" data-label="Weakens if">It closes only because volatility assumptions are loosened</div>
+        <div class="g-cell down" data-label="Weakens if">It closes only because the tolerance or volatility assumption is loosened</div>
       </div>
       <div class="grid-row cols-3">
         <div class="g-name">Average payment size in the Bank of Japan data</div>
@@ -504,7 +520,7 @@
     <p>
       The question this piece leaves is narrower than the one the series usually asks. Not whether XRP
       can carry the world's largest payments, but whether it can carry one ordinary payment from one
-      country's settlement system. Today it cannot, by about a factor of ten. That is a smaller gap than
+      country's settlement system. Today it cannot, by a factor of roughly 40 to 200. That is a smaller gap than
       Part I describes, it is measured on one side, and it will be reported here as it changes.
     </p>
 
@@ -528,7 +544,7 @@
         <li>Bank of Japan, Payment and Settlement Systems Department. <em>Payment and Settlement Statistics (October 2026)</em>, released 30 November 2026 (<a href="https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf">boj.or.jp</a>). Table 1-1 (settlement via BOJ current accounts), Table 2-2 (large-value transactions in the Zengin System), the Foreign Exchange Yen Clearing System table, and Table 3-1 (JGB settlement in the book-entry system). All figures are daily averages for October 2026.</li>
         <li>XRP daily spot volume, second half of November 2026: Coinglass ($698 million, 15 November) and CoinGecko (about $1.3 to $1.5 billion, retrieved 30 November). XRP price near $0.94 on 28 November 2026. Tradeable supply of about 62 billion XRP per CoinGecko.</li>
         <li>Dollar-yen exchange rate of about &yen;157, mid-market, late November 2026.</li>
-        <li>Square-root market impact, the $2B institutional scenario, the 10 bp benchmark and the ~$2,950 figure: <a href="/part1/">Part I</a> and <a href="/part2/">Part II</a> of this series.</li>
+        <li>Square-root market impact, the $2B institutional scenario, the 10 bp benchmark and the ~$2,950 figure: <a href="/part1/">Part I</a> and <a href="/part2/">Part II</a> of this series. The 3.5 bp strictest institutional standard: <a href="/part5/">Part V</a>.</li>
       </ol>
     </div>
 
@@ -540,7 +556,7 @@
       for October 2026. The Bank of Japan's release contains no commentary and makes no reference to
       XRP, tokenization, or atomic settlement; the comparison is the author's own. Average payment
       sizes are computed as daily value divided by daily number of transactions and say nothing about
-      the largest payments. All dollar figures depend on stated assumptions (10 bp slippage tolerance,
+      the largest payments. All dollar figures depend on stated assumptions (3 to 5 bp slippage tolerance,
       5% daily volatility, 1.0% daily turnover, roughly 62B XRP tradeable float, about &yen;157 per
       dollar) and change when those assumptions change. XRP volume figures vary by tracker and are
       given as a range. Do your own research.

@@ -576,7 +576,7 @@ a { color: inherit; text-decoration: none; }
   <!-- OBSERVED WHOLESALE TICKETS · BANK OF JAPAN -->
   <div class="sub-section-head">
     Observed wholesale tickets · Bank of Japan
-    <span class="sub-badge">Measured · <span id="boj-period">—</span> · 10bp · 5% volatility · 1% turnover central</span>
+    <span class="sub-badge">Measured · <span id="boj-period">—</span> · 3–5bp FX tolerance · 5% volatility · 1% turnover</span>
   </div>
 
   <div class="stack-wrap">
@@ -585,8 +585,8 @@ a { color: inherit; text-decoration: none; }
         <tr>
           <th style="text-align:left">Yen flow</th>
           <th>Average ticket</th>
-          <th>vs. capacity now</th>
-          <th>Required price</th>
+          <th>vs. capacity now · 5bp</th>
+          <th>Required price · 5bp</th>
           <th style="text-align:left;padding-left:16px">Gap</th>
         </tr>
       </thead>
@@ -594,11 +594,11 @@ a { color: inherit; text-decoration: none; }
         <tr><td colspan="5" class="loading-text" style="padding:16px 0">Calculating…</td></tr>
       </tbody>
     </table>
-    <div class="stack-live-note">USD/JPY: <span id="boj-fx">—</span> &nbsp;·&nbsp; Capacity now: <span id="boj-capacity">—</span> &nbsp;·&nbsp; Ticket sizes are measured monthly; everything to the right of them is modelled</div>
+    <div class="stack-live-note">USD/JPY: <span id="boj-fx">—</span> &nbsp;·&nbsp; Largest ticket now: <span id="boj-capacity">—</span> &nbsp;·&nbsp; Ticket sizes are measured monthly; everything to the right of them is modelled</div>
   </div>
 
   <div class="method-note">
-    <strong>Observed tickets:</strong> The scenarios above use round peak-ticket figures. This table uses measured ones. Each row is a real Japanese wholesale payment flow, taken from the Bank of Japan's monthly <a href="https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf">Payment and Settlement Statistics</a>. Average ticket = daily value ÷ daily number of transactions, converted to dollars at the live USD/JPY rate. "vs. capacity now" divides that ticket by the maximum peak ticket shown at the top of this section, so 10× means today's market would need to be ten times deeper to pass one average payment at 10bp. Required price uses the same formula as the scenario table — ticket × (σ ÷ tol)² ÷ turnover ÷ circulating supply — at 10bp and 5% volatility, with the same 1% central turnover and 1.5%–0.3% range.<br><br>
+    <strong>Observed tickets:</strong> The scenarios above use round peak-ticket figures. This table uses measured ones. Each row is a real Japanese wholesale payment flow, taken from the Bank of Japan's monthly <a href="https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf">Payment and Settlement Statistics</a>. Average ticket = daily value ÷ daily number of transactions, converted to dollars at the live USD/JPY rate. Tolerance here is 3–5bp, not the 10bp used for the headline figure at the top of this section: wholesale foreign exchange executes inside 5bp (see <a href="https://xrpvaluation.info/part5/">Part V</a>, which sets 3.5bp as its strictest standard), and a bridge that costs more than the route it replaces will not be used. The main figure in each cell is at 5bp; the line under it is at 3bp. "vs. capacity now" divides the ticket by the largest single trade today's live volume can absorb at that tolerance, so 50× means the market would need to be fifty times deeper to pass one average payment. Required price uses the same formula as the scenario table — ticket × (σ ÷ tol)² ÷ turnover ÷ circulating supply — at 5% volatility and 1% central turnover. Across the scenario table's turnover range (1.5%–0.3%), each price runs from two thirds of the figure shown to about 3.3 times it.<br><br>
     <strong>What this does not show:</strong> these are averages, not the largest payments — the release gives totals and counts, not a size distribution, so the biggest single transfers are many times larger. The JGB row is at face value. Every figure describes the existing system: nothing in the release indicates any of this flow is moving to atomic settlement, and Japan already settles these payments gross, with delivery-versus-payment, in central bank money. The table measures how big the tickets are; it is not evidence that they will migrate. Walked through in <a href="https://xrpvaluation.info/observatory/measured-ticket/">Observatory No. 5</a>.
   </div>
 
@@ -960,7 +960,7 @@ function updateReflexivity() {
 
   updateStackTable();
   updateSensitivityTable();
-  updateBojTickets(maxTicket, sigma, tol);
+  updateBojTickets(sigma);
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -1148,12 +1148,19 @@ function fmtYen(n) {
   return '¥' + Math.round(n/1e6).toLocaleString() + 'M';
 }
 
-function updateBojTickets(maxTicket, sigma, tol) {
-  if (!livePrice || !liveSupply || !maxTicket) return;
+// Wholesale FX executes inside 5bp, so this table uses its own tolerance band
+// rather than the 10bp institutional benchmark of the headline figure.
+const BOJ_TOL_MAIN   = 0.0005;   // 5bp — main figure
+const BOJ_TOL_STRICT = 0.0003;   // 3bp — line under it
+
+function updateBojTickets(sigma) {
+  if (!livePrice || !liveSupply || !liveVolume) return;
+  const capMain   = liveVolume * Math.pow(BOJ_TOL_MAIN   / sigma, 2);
+  const capStrict = liveVolume * Math.pow(BOJ_TOL_STRICT / sigma, 2);
 
   document.getElementById('boj-period').textContent   = BOJ_TICKETS.period;
   document.getElementById('boj-fx').textContent       = '¥' + liveUsdJpy.toFixed(1) + (usdJpyIsLive ? ' (live)' : ' (fallback)');
-  document.getElementById('boj-capacity').textContent = fmtTicket(maxTicket);
+  document.getElementById('boj-capacity').textContent = fmtTicket(capMain) + ' at 5bp · ' + fmtTicket(capStrict) + ' at 3bp';
 
   const fmtR = n => n >= 10000
     ? '$' + Math.round(n/1000) + 'K'
@@ -1165,11 +1172,10 @@ function updateBojTickets(maxTicket, sigma, tol) {
   document.getElementById('boj-tbody').innerHTML = BOJ_TICKETS.rows.map(row => {
     const ticketYen = row.valueYen / row.count;
     const ticketUsd = ticketYen / liveUsdJpy;
-    const layer     = { peakTicket: ticketUsd, sigma, tol };
-    const central   = calcStackPrice(layer, TURNOVER_MID,  liveSupply);
-    const rangeLow  = calcStackPrice(layer, TURNOVER_LOW,  liveSupply);
-    const rangeHigh = calcStackPrice(layer, TURNOVER_HIGH, liveSupply);
-    const depthGap  = ticketUsd / maxTicket;    // how many times deeper today's market must be
+    const central   = calcStackPrice({ peakTicket: ticketUsd, sigma, tol: BOJ_TOL_MAIN   }, TURNOVER_MID, liveSupply);
+    const strict    = calcStackPrice({ peakTicket: ticketUsd, sigma, tol: BOJ_TOL_STRICT }, TURNOVER_MID, liveSupply);
+    const depthGap  = ticketUsd / capMain;      // how many times deeper today's market must be
+    const depthGapS = ticketUsd / capStrict;
     const multiple  = central / livePrice;      // required price ÷ live price
 
     let gapClass, gapText;
@@ -1191,10 +1197,13 @@ function updateBojTickets(maxTicket, sigma, tol) {
         <span class="stack-price">${fmtTicket(ticketUsd)}</span>
         <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px">${fmtYen(ticketYen)}</span>
       </td>
-      <td style="text-align:right;white-space:nowrap"><span class="stack-multiple">${depthGap <= 1 ? '✓ fits' : fmtX(depthGap) + ' too large'}</span></td>
+      <td style="text-align:right;white-space:nowrap">
+        <span class="stack-multiple">${depthGap <= 1 ? '✓ fits' : fmtX(depthGap) + ' too large'}</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px">at 3bp: ${depthGapS <= 1 ? 'fits' : fmtX(depthGapS)}</span>
+      </td>
       <td style="text-align:right">
         <span class="stack-price" style="color:${priceColor}">${fmtR(central)}</span>
-        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px;white-space:nowrap">range: ${fmtR(rangeLow)} – ${fmtR(rangeHigh)}</span>
+        <span style="display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:3px;white-space:nowrap">at 3bp: ${fmtR(strict)}</span>
       </td>
       <td style="padding-left:16px;white-space:nowrap"><span class="stack-gap ${gapClass}">${gapText}</span></td>
     </tr>`;

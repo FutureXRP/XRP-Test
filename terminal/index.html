@@ -414,6 +414,8 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 640px) {
   .topbar, .price-strip-wrap, .hero-wrap, .metrics-wrap, .content-wrap, .footer { padding-left: 18px; padding-right: 18px; }
   .metrics-bar { grid-template-columns: 1fr 1fr; }
+  .metric-cell { min-width: 0; }
+  .metric-value, .metric-delta, .metric-label { overflow-wrap: anywhere; }
   .stat-grid, .stat-grid-2, .quadrant-grid, .quad-axes { grid-template-columns: 1fr; }
   .corridor-row { grid-template-columns: 80px 1fr 70px; gap: 10px; }
   .ps-divider, .ps-stat { display: none; }

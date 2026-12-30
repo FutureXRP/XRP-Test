@@ -21,17 +21,17 @@
 
   <style>
     :root {
-      --bg: #fbfaf7;
-      --paper: #ffffff;
-      --paper-soft: #f7f3ea;
-      --paper-deep: #f4efe4;
-      --ink: #171512;
-      --ink-soft: #3a342e;
-      --ink-medium: #61594f;
-      --ink-faint: #8a8073;
-      --rule: #d8d0c3;
-      --rule-strong: #1a1a1a;
-      --accent: #7a5c20;
+      --bg: #07090d;
+      --paper: #10141b;
+      --paper-soft: #141a24;
+      --paper-deep: #182030;
+      --ink: #f2f4f8;
+      --ink-soft: #cfd4dc;
+      --ink-medium: #9aa3b2;
+      --ink-faint: #6b7686;
+      --rule: #222a38;
+      --rule-strong: #d7dae0;
+      --accent: #d4a84a;
       --display: "Newsreader", Georgia, serif;
       --body: "Newsreader", Georgia, serif;
       --ui: "IBM Plex Sans", system-ui, sans-serif;
@@ -83,7 +83,7 @@
     .pull-quote p { font-family: var(--display); font-size: clamp(20px, 2.5vw, 26px) !important; font-style: italic; line-height: 1.45; color: var(--ink) !important; margin-bottom: 0 !important; }
 
     /* ── MATH BLOCK (dark) ── */
-    .math-block { margin: 36px 0; padding: 24px 28px; background: var(--ink); border-radius: 4px; }
+    .math-block { margin: 36px 0; padding: 24px 28px; background: #11161f; border-radius: 4px; }
     .math-block .math-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
     .math-block .math-line { font-family: var(--mono); font-size: 15px; color: #fff; line-height: 1.9; }
     .math-block .math-line .var { color: #c9a84c; }
@@ -104,38 +104,38 @@
 
     /* ── SEGMENT TABLE ── */
     .segment-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .segment-table-head { display: grid; grid-template-columns: 1.6fr 2fr 0.7fr 0.7fr; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .segment-table-head { display: grid; grid-template-columns: 1.6fr 2fr 0.7fr 0.7fr; background: #11161f; padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .segment-table-row { display: grid; grid-template-columns: 1.6fr 2fr 0.7fr 0.7fr; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .segment-table-row:nth-child(even) { background: var(--paper-soft); }
-    .segment-table-row.highlight { background: #f0ebe0; border-left: 3px solid var(--accent); }
+    .segment-table-row.highlight { background: #141a24; border-left: 3px solid var(--accent); }
     .seg-name { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .seg-cell { font-family: var(--ui); font-size: 13px; color: var(--ink-medium); line-height: 1.5; }
     .seg-tag { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 2px; }
-    .seg-tag.no { background: #f4efe4; color: var(--ink-faint); border: 1px solid var(--rule); }
-    .seg-tag.partial { background: #f0ebe0; color: var(--accent); border: 1px solid #c9a84c; }
-    .seg-tag.yes { background: #eef5ee; color: #2d6a2d; border: 1px solid #7aad7a; }
+    .seg-tag.no { background: #182030; color: var(--ink-faint); border: 1px solid var(--rule); }
+    .seg-tag.partial { background: #141a24; color: var(--accent); border: 1px solid #c9a84c; }
+    .seg-tag.yes { background: #0d2217; color: #4ade80; border: 1px solid #7aad7a; }
     .table-note { padding: 12px 20px; background: var(--paper-deep); border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--ink-faint); line-height: 1.6; }
 
     /* ── FLOW STEPS ── */
     .flow-block { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .flow-block-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .flow-block-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .flow-step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 16px 20px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .flow-step:nth-child(even) { background: var(--paper-soft); }
-    .flow-step.accent-step { background: #f0ebe0; border-left: 3px solid var(--accent); }
-    .flow-step.proof-step { background: var(--paper-deep); border-left: 3px solid #2d6a2d; }
-    .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .flow-step.accent-step { background: #141a24; border-left: 3px solid var(--accent); }
+    .flow-step.proof-step { background: var(--paper-deep); border-left: 3px solid #4ade80; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: #11161f; color: var(--paper); font-family: var(--mono); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
     .step-num.accent-num { background: var(--accent); }
-    .step-num.green-num { background: #2d6a2d; }
+    .step-num.green-num { background: #4ade80; }
     .step-body { }
     .step-label { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
     .step-desc { font-family: var(--ui); font-size: 13px; color: var(--ink-medium); line-height: 1.55; }
 
     /* ── PATHWAY TABLE ── */
     .pathway-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .pathway-table-head { display: grid; grid-template-columns: 1.2fr 1.8fr 1fr 0.8fr; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .pathway-table-head { display: grid; grid-template-columns: 1.2fr 1.8fr 1fr 0.8fr; background: #11161f; padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .pathway-row { display: grid; grid-template-columns: 1.2fr 1.8fr 1fr 0.8fr; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .pathway-row:nth-child(even) { background: var(--paper-soft); }
-    .pathway-row.highlight { background: #f0ebe0; border-left: 3px solid var(--accent); }
+    .pathway-row.highlight { background: #141a24; border-left: 3px solid var(--accent); }
     .pathway-name { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .pathway-cell { font-family: var(--ui); font-size: 13px; color: var(--ink-medium); line-height: 1.5; }
     .pathway-cell.accent { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; }
@@ -143,19 +143,19 @@
 
     /* ── SCENARIO TABLE ── */
     .scenario-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .scenario-table-head { display: grid; grid-template-columns: 1fr 1fr 1.6fr 0.8fr; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .scenario-table-head { display: grid; grid-template-columns: 1fr 1fr 1.6fr 0.8fr; background: #11161f; padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .scenario-row { display: grid; grid-template-columns: 1fr 1fr 1.6fr 0.8fr; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .scenario-row:nth-child(even) { background: var(--paper-soft); }
-    .scenario-row.highlight { background: #f0ebe0; border-left: 3px solid var(--accent); }
+    .scenario-row.highlight { background: #141a24; border-left: 3px solid var(--accent); }
 
     /* Confidence tier markers in pathway table */
-    .pathway-row.tier-live { border-left: 3px solid #2d6a2d; }
+    .pathway-row.tier-live { border-left: 3px solid #4ade80; }
     .pathway-row.tier-pilot { border-left: 3px solid var(--accent); }
-    .pathway-row.tier-conditional { border-left: 3px solid #8a8073; }
-    .pathway-row.tier-speculative { border-left: 3px dashed #8a8073; background: var(--paper-soft) !important; opacity: 0.85; }
+    .pathway-row.tier-conditional { border-left: 3px solid #6b7686; }
+    .pathway-row.tier-speculative { border-left: 3px dashed #6b7686; background: var(--paper-soft) !important; opacity: 0.85; }
     .tier-badge { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; margin-bottom: 5px; }
-    .tier-badge.live { background: #eaf3e8; color: #2d6a2d; border: 1px solid #7aad7a; }
-    .tier-badge.pilot { background: #f0ebe0; color: var(--accent); border: 1px solid var(--accent); }
+    .tier-badge.live { background: #0d2217; color: #4ade80; border: 1px solid #7aad7a; }
+    .tier-badge.pilot { background: #141a24; color: var(--accent); border: 1px solid var(--accent); }
     .tier-badge.conditional { background: var(--paper-soft); color: var(--ink-faint); border: 1px solid var(--rule); }
     .tier-badge.speculative { background: var(--paper-soft); color: var(--ink-faint); border: 1px dashed var(--rule); }
     .scenario-name { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
@@ -168,7 +168,7 @@
     .framework-ref-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
     .framework-ref p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
     .framework-ref p:last-child { margin-bottom: 0 !important; }
-    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(122,92,32,0.3); }
+    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(212,168,74,0.3); }
     .framework-ref a:hover { border-bottom-color: var(--accent); }
 
     /* ── DISCLAIMER ── */
@@ -208,6 +208,10 @@
       .site-footer { padding: 0 20px 32px; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
+</style>
 </head>
 <body>
 
@@ -846,7 +850,7 @@
         and bilateral OTC counterparties — DTCC is not the CCP for the full global pool). The full
         integration scenario range is intentionally wide — $700–$1,400 — because at that scale the
         uncertainty in all three variables compounds. The 5-6 digit price scenarios from the full global
-        derivatives layer are in <a href="/part5/" style="color:var(--accent);border-bottom:1px solid rgba(122,92,32,0.3)">Part V</a>
+        derivatives layer are in <a href="/part5/" style="color:var(--accent);border-bottom:1px solid rgba(212,168,74,0.3)">Part V</a>
         of the series, which is a separate and larger analysis than this Observatory piece.
         Scenario prices are MV=PQ outputs. Square root law floors are shown separately because the
         two models answer different questions. At large Q_ticket sizes the square root law is
@@ -863,7 +867,7 @@
       <p>Position 6 (systemic reserve asset) is excluded from the quantitative pricing scenarios
       above because it has no current regulatory pathway and no institutional precedent. It belongs
       to a different analytical register — the terminal-state modeling in
-      <a href="/observatory/tokenization-ceiling/" style="color:var(--accent);border-bottom:1px solid rgba(122,92,32,0.3)">Observatory No. 2</a>
+      <a href="/observatory/tokenization-ceiling/" style="color:var(--accent);border-bottom:1px solid rgba(212,168,74,0.3)">Observatory No. 2</a>
       — rather than the near-to-medium-term infrastructure analysis here.
       If Positions 1–5 materialize and XRP achieves systemic importance across DTCC's clearing
       functions, precautionary reserve demand of the kind described in Position 6 becomes

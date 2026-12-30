@@ -28,17 +28,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fbfaf7;
-    --paper:#ffffff;
-    --ink:#1a1a1a;
-    --ink-soft:#383838;
-    --ink-medium:#595959;
-    --ink-faint:#7a7a7a;
-    --rule:#1a1a1a;
-    --rule-soft:#d4d4d0;
-    --accent:#9b2226;
-    --accent-soft:#c9a227;
-    --highlight:#fff3c4;
+    --bg:#07090d;
+    --paper:#10141b;
+    --ink:#f2f4f8;
+    --ink-soft:#cfd4dc;
+    --ink-medium:#9aa3b2;
+    --ink-faint:#6b7686;
+    --rule:#d7dae0;
+    --rule-soft:#222a38;
+    --accent:#35a3ff;
+    --accent-soft:#d4a84a;
+    --highlight:#3a3010;
     --mono:'IBM Plex Mono', ui-monospace, monospace;
     --display:'Newsreader', Georgia, serif;
     --body:'Newsreader', Georgia, serif;
@@ -204,7 +204,7 @@
   em{font-style:italic;}
   strong{font-weight:600; color:var(--ink);}
 
-  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(155,34,38,0.25); transition:border 0.2s;}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(53,163,255,0.25); transition:border 0.2s;}
   a:hover{border-bottom-color:var(--accent);}
 
   /* ── Section label ───────────────────────────────────────────────────── */
@@ -445,7 +445,7 @@
     justify-content:space-between;
     align-items:center;
     padding:18px 24px;
-    background:rgba(155,34,38,0.04);
+    background:rgba(53,163,255,0.04);
     border-bottom:1px solid var(--rule-soft);
   }
   .scenario-name{
@@ -814,7 +814,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--bg, #fbfaf7);
+    background: var(--bg, #07090d);
     border-bottom: 1px solid rgba(0,0,0,0.10);
   }
   .series-nav-inner {
@@ -842,7 +842,7 @@
     box-shadow: none !important;
   }
   .series-nav a:hover { opacity: 0.6; }
-  .series-nav .nav-home  { color: #9b2226; font-weight: 700; }
+  .series-nav .nav-home  { color: #35a3ff; font-weight: 700; }
   .series-nav .nav-arrow { color: #595959; }
   .series-nav .nav-label { color: #7a7a7a; font-size: 10px; letter-spacing: 0.05em; }
   @media (max-width: 600px) {
@@ -852,6 +852,10 @@
   /* ======================================================================= */
 
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
+</style>
 </head>
 <body>
   <nav class="series-nav" aria-label="XRP Valuation Series navigation">

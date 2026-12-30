@@ -16,9 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbfaf7; --paper: #ffffff; --paper-soft: #f7f3ea; --paper-deep: #f4efe4;
-      --ink: #171512; --ink-soft: #3a342e; --ink-medium: #61594f; --ink-faint: #8a8073;
-      --rule: #d8d0c3; --rule-strong: #1a1a1a; --accent: #9b2226;
+      --bg: #07090d; --paper: #10141b; --paper-soft: #141a24; --paper-deep: #182030;
+      --ink: #f2f4f8; --ink-soft: #cfd4dc; --ink-medium: #9aa3b2; --ink-faint: #6b7686;
+      --rule: #222a38; --rule-strong: #d7dae0; --accent: #35a3ff;
       --display: "Newsreader", Georgia, serif; --body: "Newsreader", Georgia, serif;
       --ui: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
       --text-width: 680px; --page-width: 1120px;
@@ -53,7 +53,7 @@
     .post-body p:first-child { font-size: 22px; line-height: 1.65; color: var(--ink); }
     .post-body h2 { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); margin: 52px 0 20px; padding-top: 40px; border-top: 1px solid var(--rule); }
     .post-body strong { color: var(--ink); font-weight: 600; }
-    .post-body a { color: var(--accent); border-bottom: 1px solid rgba(155,34,38,0.3); }
+    .post-body a { color: var(--accent); border-bottom: 1px solid rgba(53,163,255,0.3); }
     .post-body a:hover { border-bottom-color: var(--accent); }
     .post-body em { font-style: italic; }
 
@@ -72,16 +72,16 @@
     thead th { text-align: left; padding: 11px 14px; font-weight: 600; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
     tbody tr { border-bottom: 1px solid var(--rule); }
     tbody tr:last-child { border-bottom: none; }
-    tbody tr.dynamic { background: #f5f8f5; }
+    tbody tr.dynamic { background: #0d2217; }
     tbody tr.transition { background: var(--paper-soft); }
-    tbody tr.static { background: #fff5f5; }
+    tbody tr.static { background: #132030; }
     tbody td { padding: 12px 14px; vertical-align: top; line-height: 1.55; }
     tbody td.td-label { font-weight: 600; color: var(--ink); font-family: var(--ui); }
     tbody td.td-mono { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
     tbody td.td-regime { font-family: var(--mono); font-size: 11px; font-weight: 600; white-space: nowrap; }
     tbody td.td-regime.r-dynamic { color: #2a5a2a; }
     tbody td.td-regime.r-transition { color: #8a5020; }
-    tbody td.td-regime.r-static { color: #9b2226; }
+    tbody td.td-regime.r-static { color: #35a3ff; }
     tbody td.td-note { font-size: 12px; color: var(--ink-medium); line-height: 1.6; }
 
     /* Math block */
@@ -98,14 +98,14 @@
     .watch-signal { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
     .watch-text { font-size: 16px; line-height: 1.65; color: var(--ink-medium); }
     .watch-text strong { color: var(--ink); }
-    .watch-text a { color: var(--accent); border-bottom: 1px solid rgba(155,34,38,0.3); }
+    .watch-text a { color: var(--accent); border-bottom: 1px solid rgba(53,163,255,0.3); }
 
     /* Framework ref */
     .framework-ref { margin: 40px 0; padding: 22px 24px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: var(--paper); }
     .framework-ref-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
     .framework-ref p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
     .framework-ref p:last-child { margin-bottom: 0 !important; }
-    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(155,34,38,0.3); }
+    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(53,163,255,0.3); }
 
     .post-footer { margin-top: 72px; padding-top: 32px; border-top: 2px solid var(--rule-strong); }
     .post-footer-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; margin-bottom: 20px; }
@@ -113,7 +113,7 @@
     .footer-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--rule); background: var(--paper); font-family: var(--ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-medium); font-weight: 500; transition: border-color 0.15s, color 0.15s; }
     .footer-link:hover { border-color: var(--accent); color: var(--accent); }
     .footer-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .footer-link.primary:hover { background: #7f1d1d; border-color: #7f1d1d; }
+    .footer-link.primary:hover { background: #6cbcff; border-color: #6cbcff; }
     .footer-link::after { content: "→"; font-size: 13px; }
 
     .disclaimer { margin-top: 40px; padding: 18px 20px; background: var(--paper-soft); border: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.7; }
@@ -130,6 +130,10 @@
       .site-footer { padding: 0 20px 32px; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
+</style>
 </head>
 <body>
 

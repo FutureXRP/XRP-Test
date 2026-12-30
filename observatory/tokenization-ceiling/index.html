@@ -21,17 +21,17 @@
 
   <style>
     :root {
-      --bg: #fbfaf7;
-      --paper: #ffffff;
-      --paper-soft: #f7f3ea;
-      --paper-deep: #f4efe4;
-      --ink: #171512;
-      --ink-soft: #3a342e;
-      --ink-medium: #61594f;
-      --ink-faint: #8a8073;
-      --rule: #d8d0c3;
-      --rule-strong: #1a1a1a;
-      --accent: #7a5c20;
+      --bg: #07090d;
+      --paper: #10141b;
+      --paper-soft: #141a24;
+      --paper-deep: #182030;
+      --ink: #f2f4f8;
+      --ink-soft: #cfd4dc;
+      --ink-medium: #9aa3b2;
+      --ink-faint: #6b7686;
+      --rule: #222a38;
+      --rule-strong: #d7dae0;
+      --accent: #d4a84a;
       --display: "Newsreader", Georgia, serif;
       --body: "Newsreader", Georgia, serif;
       --ui: "IBM Plex Sans", system-ui, sans-serif;
@@ -76,7 +76,7 @@
     .pull-quote { margin: 44px 0; padding: 28px 32px; border-left: 3px solid var(--accent); background: var(--paper-soft); }
     .pull-quote p { font-family: var(--display); font-size: clamp(20px, 2.5vw, 26px) !important; font-style: italic; line-height: 1.45; color: var(--ink) !important; margin-bottom: 0 !important; }
 
-    .math-block { margin: 36px 0; padding: 24px 28px; background: var(--ink); border-radius: 4px; }
+    .math-block { margin: 36px 0; padding: 24px 28px; background: #11161f; border-radius: 4px; }
     .math-block .math-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 12px; }
     .math-block .math-line { font-family: var(--mono); font-size: 15px; color: #fff; line-height: 1.9; }
     .math-block .math-line .var { color: #c9a84c; }
@@ -84,10 +84,10 @@
 
     /* ── PHASE TABLE ── */
     .phase-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .phase-table-head { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr 1.2fr; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .phase-table-head { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr 1.2fr; background: #11161f; padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .phase-table-row { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr 1.2fr; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .phase-table-row:nth-child(even) { background: var(--paper-soft); }
-    .phase-table-row.highlight { background: #f0ebe0; border-left: 3px solid var(--accent); }
+    .phase-table-row.highlight { background: #141a24; border-left: 3px solid var(--accent); }
     .phase-name { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .phase-cell { font-family: var(--ui); font-size: 13px; color: var(--ink-medium); line-height: 1.5; }
     .phase-cell.accent { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; }
@@ -95,13 +95,13 @@
 
     /* ── OUTCOME TABLE ── */
     .outcome-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .outcome-table-head { display: grid; grid-template-columns: 1.2fr 1.8fr 1fr; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .outcome-table-head { display: grid; grid-template-columns: 1.2fr 1.8fr 1fr; background: #11161f; padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .outcome-table-row { display: grid; grid-template-columns: 1.2fr 1.8fr 1fr; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .outcome-table-row:nth-child(even) { background: var(--paper-soft); }
     .outcome-name { font-family: var(--ui); font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .outcome-desc { font-family: var(--ui); font-size: 13px; color: var(--ink-medium); line-height: 1.5; }
     .outcome-verdict { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); line-height: 1.5; }
-    .outcome-verdict.bull { color: #2d6a2d; font-weight: 600; }
+    .outcome-verdict.bull { color: #4ade80; font-weight: 600; }
     .outcome-verdict.bear { color: var(--accent); font-weight: 600; }
     .outcome-verdict.neutral { color: #7a6a20; font-weight: 600; }
 
@@ -109,7 +109,7 @@
     .framework-ref-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
     .framework-ref p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
     .framework-ref p:last-child { margin-bottom: 0 !important; }
-    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(155,34,38,0.3); }
+    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(53,163,255,0.3); }
     .framework-ref a:hover { border-bottom-color: var(--accent); }
 
     .post-footer { margin-top: 72px; padding-top: 32px; border-top: 2px solid var(--rule-strong); }
@@ -118,7 +118,7 @@
     .footer-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--rule); background: var(--paper); font-family: var(--ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-medium); font-weight: 500; transition: border-color 0.15s, color 0.15s; }
     .footer-link:hover { border-color: var(--accent); color: var(--accent); }
     .footer-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .footer-link.primary:hover { background: #7f1d1d; border-color: #7f1d1d; }
+    .footer-link.primary:hover { background: #6cbcff; border-color: #6cbcff; }
     .footer-link::after { content: "→"; font-size: 13px; }
 
     .disclaimer { margin-top: 40px; padding: 18px 20px; background: var(--paper-soft); border: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.7; }
@@ -138,6 +138,10 @@
       .site-footer { padding: 0 20px 32px; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
+</style>
 </head>
 <body>
 

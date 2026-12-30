@@ -17,25 +17,25 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cream:#faf8f2;--cream-dark:#f0ece0;--cream-border:#e0d9c8;
-  --crimson:#8b1a1a;--crimson-muted:#f5e8e8;
-  --ink:#1a1a1a;--ink-muted:#5a5550;--ink-faint:#8a8480;--mono-bg:#f2ede0;
-  --green-bg:#eaf3e8;--green-text:#2d6a2d;
-  --amber-bg:#fdf3e0;--amber-text:#7a4f00;
-  --red-bg:#fde8e8;--red-text:#8b1a1a;
+  --cream:#07090d;--cream-dark:#141a24;--cream-border:#222a38;
+  --crimson:#35a3ff;--crimson-muted:#16222f;
+  --ink:#f2f4f8;--ink-muted:#9aa3b2;--ink-faint:#6b7686;--mono-bg:#11161f;
+  --green-bg:#0d2217;--green-text:#4ade80;
+  --amber-bg:#241d0d;--amber-text:#d4a84a;
+  --red-bg:#2a1515;--red-text:#f47171;
 }
 html{background:var(--cream);color:var(--ink)}
 body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.65;background:var(--cream);padding:0 0 5rem}
 .container{max-width:720px;margin:0 auto;padding:3rem 1.5rem 0}
 
 /* price bar */
-.price-bar{background:var(--ink);position:sticky;top:0;z-index:10}
+.price-bar{background:#11161f;position:sticky;top:0;z-index:10}
 .price-bar-inner{max-width:720px;margin:0 auto;padding:10px 1.5rem;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .pbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 .pbp{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:500;color:#fff}
 .pbc{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:2px 8px;border-radius:3px}
-.pbc.up{background:rgba(45,106,45,.35);color:#7ecf7e}
-.pbc.dn{background:rgba(139,26,26,.35);color:#f59090}
+.pbc.up{background:rgba(74,222,128,.35);color:#7ecf7e}
+.pbc.dn{background:rgba(244,113,113,.2);color:#f59090}
 .pbc.fl{background:rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
 .pbm{font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);margin-left:auto}
 .dot{width:6px;height:6px;border-radius:50%;background:#7ecf7e;display:inline-block;margin-right:4px;animation:pulse 2s infinite}
@@ -90,7 +90,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 /* gap panel */
 .gap-panel{border:1px solid var(--cream-border);border-radius:4px;overflow:hidden;margin-bottom:1.5rem}
-.gap-head{background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.gap-head{background:#11161f;color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
 .gap-title{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 .gap-live{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.4)}
 .gap-live span{color:#7ecf7e;font-weight:500}
@@ -148,6 +148,10 @@ tbody tr.hi td:not(:first-child){color:var(--crimson)}
   table{font-size:11px}
   .pbm{display:none}
 }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
 </style>
 </head>
 <body>
@@ -386,10 +390,10 @@ function updateFwdChart(sig,V){
   const labs=pts.map(q=>q>=1000?'$'+(q/1000)+'B':'$'+q+'M');
   if(fCh){fCh.data.labels=labs;fCh.data.datasets[0].data=data;fCh.update();return;}
   fCh=new Chart(document.getElementById('fChart').getContext('2d'),{
-    type:'line',data:{labels:labs,datasets:[{label:'Slippage (bp)',data,borderColor:'#8b1a1a',backgroundColor:'rgba(139,26,26,0.06)',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#8b1a1a',borderWidth:2}]},
+    type:'line',data:{labels:labs,datasets:[{label:'Slippage (bp)',data,borderColor:'#35a3ff',backgroundColor:'rgba(53,163,255,0.06)',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#35a3ff',borderWidth:2}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toFixed(1)+' bp'}}},
-      scales:{x:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#8a8480',maxRotation:45,autoSkip:false}},
-              y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#8a8480',callback:v=>v+'bp'},title:{display:true,text:'Slippage (bp)',color:'#8a8480',font:{size:11,family:'IBM Plex Mono'}}}}}
+      scales:{x:{grid:{color:'rgba(255,255,255,0.08)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#6b7686',maxRotation:45,autoSkip:false}},
+              y:{grid:{color:'rgba(255,255,255,0.08)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#6b7686',callback:v=>v+'bp'},title:{display:true,text:'Slippage (bp)',color:'#6b7686',font:{size:11,family:'IBM Plex Mono'}}}}}
   });
 }
 
@@ -473,23 +477,23 @@ function updateInvChart(sig,Q,tol,supply){
     iCh.data.datasets[0].data=prices;
     if(liveLine&&iCh.data.datasets[1]){iCh.data.datasets[1].data=liveLine;}
     else if(liveLine&&!iCh.data.datasets[1]){
-      iCh.data.datasets.push({label:'Live XRP price',data:liveLine,borderColor:'#2d6a2d',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,tension:0});
+      iCh.data.datasets.push({label:'Live XRP price',data:liveLine,borderColor:'#4ade80',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,tension:0});
     }
     iCh.update();
     return;
   }
 
-  const datasets=[{label:'Required price',data:prices,borderColor:'#8b1a1a',backgroundColor:'rgba(139,26,26,0.06)',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#8b1a1a',borderWidth:2}];
-  if(liveLine) datasets.push({label:'Live XRP price',data:liveLine,borderColor:'#2d6a2d',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,tension:0});
+  const datasets=[{label:'Required price',data:prices,borderColor:'#35a3ff',backgroundColor:'rgba(53,163,255,0.06)',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#35a3ff',borderWidth:2}];
+  if(liveLine) datasets.push({label:'Live XRP price',data:liveLine,borderColor:'#4ade80',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,tension:0});
 
   iCh=new Chart(document.getElementById('iChart').getContext('2d'),{
     type:'line',data:{labels:labs,datasets},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:!!liveLine,labels:{font:{family:'IBM Plex Mono',size:11},color:'#5a5550',boxWidth:12,padding:16}},
+      plugins:{legend:{display:!!liveLine,labels:{font:{family:'IBM Plex Mono',size:11},color:'#9aa3b2',boxWidth:12,padding:16}},
                tooltip:{callbacks:{label:c=>'$'+Math.round(c.parsed.y).toLocaleString()}}},
       scales:{
-        x:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#8a8480'},title:{display:true,text:'Turnover ratio (volume ÷ market cap)',color:'#8a8480',font:{size:11,family:'IBM Plex Mono'}}},
-        y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#8a8480',callback:v=>'$'+v.toLocaleString()},title:{display:true,text:'XRP price ($)',color:'#8a8480',font:{size:11,family:'IBM Plex Mono'}}}
+        x:{grid:{color:'rgba(255,255,255,0.08)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#6b7686'},title:{display:true,text:'Turnover ratio (volume ÷ market cap)',color:'#6b7686',font:{size:11,family:'IBM Plex Mono'}}},
+        y:{grid:{color:'rgba(255,255,255,0.08)'},ticks:{font:{family:'IBM Plex Mono',size:11},color:'#6b7686',callback:v=>'$'+v.toLocaleString()},title:{display:true,text:'XRP price ($)',color:'#6b7686',font:{size:11,family:'IBM Plex Mono'}}}
       }}
   });
 }

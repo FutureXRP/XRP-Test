@@ -21,17 +21,17 @@
 
   <style>
     :root {
-      --bg: #fbfaf7;
-      --paper: #ffffff;
-      --paper-soft: #f7f3ea;
-      --paper-deep: #f4efe4;
-      --ink: #171512;
-      --ink-soft: #3a342e;
-      --ink-medium: #61594f;
-      --ink-faint: #8a8073;
-      --rule: #d8d0c3;
-      --rule-strong: #1a1a1a;
-      --accent: #9b2226;
+      --bg: #07090d;
+      --paper: #10141b;
+      --paper-soft: #141a24;
+      --paper-deep: #182030;
+      --ink: #f2f4f8;
+      --ink-soft: #cfd4dc;
+      --ink-medium: #9aa3b2;
+      --ink-faint: #6b7686;
+      --rule: #222a38;
+      --rule-strong: #d7dae0;
+      --accent: #35a3ff;
       --display: "Newsreader", Georgia, serif;
       --body: "Newsreader", Georgia, serif;
       --ui: "IBM Plex Sans", system-ui, sans-serif;
@@ -90,7 +90,7 @@
 
     /* ── ANNOUNCEMENT BLOCK ── */
     .announcement-block { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .announcement-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .announcement-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .announcement-entry { padding: 20px 22px; border-top: 1px solid var(--rule); background: var(--paper); }
     .announcement-entry:nth-child(even) { background: var(--paper-soft); }
     .announcement-date { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
@@ -101,10 +101,10 @@
 
     /* ── ARCHITECTURE LAYER BLOCK ── */
     .layer-block { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .layer-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .layer-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .layer-entry { padding: 18px 22px; border-top: 1px solid var(--rule); background: var(--paper); display: grid; grid-template-columns: 100px 1fr; gap: 16px; align-items: start; }
     .layer-entry:nth-child(even) { background: var(--paper-soft); }
-    .layer-entry.hole { background: #fff5f5; border-left: 3px solid var(--accent); }
+    .layer-entry.hole { background: #132030; border-left: 3px solid var(--accent); }
     .layer-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; padding-top: 2px; }
     .layer-label.named { color: #0F6E56; }
     .layer-label.open { color: var(--accent); }
@@ -113,16 +113,16 @@
 
     /* ── SIGNAL BLOCK ── */
     .signal-block { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .signal-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .signal-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .signal-entry { padding: 18px 20px; border-top: 1px solid var(--rule); background: var(--paper); }
     .signal-entry:nth-child(even) { background: var(--paper-soft); }
-    .signal-entry.top-signal { background: #fff5f5; border-left: 3px solid var(--accent); }
+    .signal-entry.top-signal { background: #132030; border-left: 3px solid var(--accent); }
     .signal-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 600; }
     .signal-text { font-family: var(--ui); font-size: 14px; color: var(--ink-medium); line-height: 1.65; }
     .signal-text strong { color: var(--ink); font-weight: 600; }
 
     /* ── PROBABILITY BLOCK ── */
-    .prob-block { margin: 36px 0; background: var(--ink); padding: 28px 32px; }
+    .prob-block { margin: 36px 0; background: #11161f; padding: 28px 32px; }
     .prob-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
     .prob-row { display: grid; grid-template-columns: 1fr 80px; gap: 16px; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.07); }
     .prob-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
@@ -136,7 +136,7 @@
 
     /* ── STATUS BLOCK ── */
     .status-block { margin: 40px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .status-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .status-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .status-entry { padding: 18px 20px; border-top: 1px solid var(--rule); background: var(--paper); }
     .status-entry:nth-child(even) { background: var(--paper-soft); }
     .status-type { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; font-weight: 600; }
@@ -151,7 +151,7 @@
     .framework-ref-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
     .framework-ref p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
     .framework-ref p:last-child { margin-bottom: 0 !important; }
-    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(155,34,38,0.3); }
+    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(53,163,255,0.3); }
     .framework-ref a:hover { border-bottom-color: var(--accent); }
 
     .post-footer { margin-top: 72px; padding-top: 32px; border-top: 2px solid var(--rule-strong); }
@@ -160,7 +160,7 @@
     .footer-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--rule); background: var(--paper); font-family: var(--ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-medium); font-weight: 500; transition: border-color 0.15s, color 0.15s; }
     .footer-link:hover { border-color: var(--accent); color: var(--accent); }
     .footer-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .footer-link.primary:hover { background: #7f1d1d; border-color: #7f1d1d; }
+    .footer-link.primary:hover { background: #6cbcff; border-color: #6cbcff; }
     .footer-link::after { content: "→"; font-size: 13px; }
 
     .disclaimer { margin-top: 40px; padding: 18px 20px; background: var(--paper-soft); border: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.7; }
@@ -176,6 +176,10 @@
       .site-footer { padding: 0 20px 32px; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
+</style>
 </head>
 <body>
 
@@ -551,7 +555,7 @@
     </p>
 
     <p>
-      The probability distribution in <a href="/part6/" style="color:var(--accent);border-bottom:1px solid rgba(155,34,38,0.3)">Part VI</a> was
+      The probability distribution in <a href="/part6/" style="color:var(--accent);border-bottom:1px solid rgba(53,163,255,0.3)">Part VI</a> was
       set under pre-2026 regulatory and infrastructure assumptions over a 10-year horizon.
       Three material changes warrant a revision. The "slower than expected" bucket loses
       two of its primary drivers. The full institutional bridge and cross-border corridor
@@ -654,7 +658,7 @@
         <div class="signal-text">
           The 95th percentile ODL transaction size rising quarter-over-quarter is evidence that the
           escalation toward institutional scale is occurring. When this crosses the pathfinding threshold
-          identified in <a href="/field-notes/pathfinding-threshold/" style="color:var(--accent);border-bottom:1px solid rgba(155,34,38,0.3)">Field Note 10</a>,
+          identified in <a href="/field-notes/pathfinding-threshold/" style="color:var(--accent);border-bottom:1px solid rgba(53,163,255,0.3)">Field Note 10</a>,
           the depth requirement transitions from manageable to structural.
         </div>
       </div>

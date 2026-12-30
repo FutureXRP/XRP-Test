@@ -21,17 +21,17 @@
 
   <style>
     :root {
-      --bg: #fbfaf7;
-      --paper: #ffffff;
-      --paper-soft: #f7f3ea;
-      --paper-deep: #f4efe4;
-      --ink: #171512;
-      --ink-soft: #3a342e;
-      --ink-medium: #61594f;
-      --ink-faint: #8a8073;
-      --rule: #d8d0c3;
-      --rule-strong: #1a1a1a;
-      --accent: #9b2226;
+      --bg: #07090d;
+      --paper: #10141b;
+      --paper-soft: #141a24;
+      --paper-deep: #182030;
+      --ink: #f2f4f8;
+      --ink-soft: #cfd4dc;
+      --ink-medium: #9aa3b2;
+      --ink-faint: #6b7686;
+      --rule: #222a38;
+      --rule-strong: #d7dae0;
+      --accent: #35a3ff;
       --display: "Newsreader", Georgia, serif;
       --body: "Newsreader", Georgia, serif;
       --ui: "IBM Plex Sans", system-ui, sans-serif;
@@ -88,14 +88,14 @@
     .protocol-note p { font-size: 15px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 8px !important; }
     .protocol-note p:last-child { margin-bottom: 0 !important; }
 
-    .math-block { margin: 36px 0; padding: 24px 28px; background: var(--ink); }
+    .math-block { margin: 36px 0; padding: 24px 28px; background: #11161f; }
     .math-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 14px; }
     .math-line { font-family: var(--mono); font-size: 14px; color: #fff; line-height: 2.0; }
     .math-line .var { color: #c9a84c; }
     .math-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.7; }
 
     .ticket-block { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .ticket-category-head { background: var(--ink); padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+    .ticket-category-head { background: #11161f; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
     .ticket-category-badge { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 10px; font-weight: 600; }
     .badge-cat-a { background: var(--accent); color: #fff; }
     .badge-cat-b { background: #8a6020; color: #fff; }
@@ -108,10 +108,10 @@
     .ticket-block .block-note { padding: 14px 20px; background: var(--paper-deep); border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--ink-faint); line-height: 1.65; }
 
     .sensitivity-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .sensitivity-head { display: grid; grid-template-columns: 2fr 1fr 1fr; background: var(--ink); padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .sensitivity-head { display: grid; grid-template-columns: 2fr 1fr 1fr; background: #11161f; padding: 12px 20px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .sensitivity-row { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 14px 20px; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); align-items: start; }
     .sensitivity-row:nth-child(even) { background: var(--paper-soft); }
-    .sensitivity-row.top { background: #fff5f5; border-left: 3px solid var(--accent); }
+    .sensitivity-row.top { background: #132030; border-left: 3px solid var(--accent); }
     .s-label { font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; }
     .s-label small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-faint); margin-top: 2px; font-family: var(--mono); }
     .s-cell { font-family: var(--mono); font-size: 12px; color: var(--ink); line-height: 1.55; }
@@ -120,10 +120,10 @@
 
     /* CANDIDATE TABLE */
     .candidate-table { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .candidate-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .candidate-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .candidate-entry { padding: 20px 22px; border-top: 1px solid var(--rule); background: var(--paper); }
     .candidate-entry:nth-child(even) { background: var(--paper-soft); }
-    .candidate-entry.complementary { background: #f0f7f0; border-left: 3px solid #0F6E56; }
+    .candidate-entry.complementary { background: #0d2217; border-left: 3px solid #0F6E56; }
     .candidate-name { font-family: var(--ui); font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.01em; }
     .candidate-tests { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-bottom: 12px; }
     .candidate-test { font-family: var(--mono); font-size: 12px; color: var(--ink-medium); line-height: 1.5; }
@@ -135,10 +135,10 @@
     .candidate-result strong { color: var(--ink); }
 
     .signal-block { margin: 36px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .signal-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .signal-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .signal-entry { padding: 18px 20px; border-top: 1px solid var(--rule); background: var(--paper); }
     .signal-entry:nth-child(even) { background: var(--paper-soft); }
-    .signal-entry.top-signal { background: #fff5f5; border-left: 3px solid var(--accent); }
+    .signal-entry.top-signal { background: #132030; border-left: 3px solid var(--accent); }
     .signal-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 600; }
     .signal-text { font-family: var(--ui); font-size: 14px; color: var(--ink-medium); line-height: 1.65; }
     .signal-text strong { color: var(--ink); font-weight: 600; }
@@ -147,15 +147,15 @@
     .timeline-table { margin: 16px 0 20px; border: 1px solid rgba(255,255,255,0.12); overflow: hidden; }
     .timeline-head { display: grid; grid-template-columns: 2fr 1fr 1.5fr; background: rgba(255,255,255,0.06); padding: 8px 14px; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
     .timeline-row { display: grid; grid-template-columns: 2fr 1fr 1.5fr; padding: 10px 14px; gap: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,0.6); align-items: start; line-height: 1.5; }
-    .timeline-row.active { background: rgba(155,34,38,0.15); }
+    .timeline-row.active { background: rgba(53,163,255,0.15); }
     .timeline-row .t-event { color: rgba(255,255,255,0.85); }
     .timeline-row .t-status { }
     .timeline-row .t-timing { color: rgba(255,255,255,0.45); font-size: 11px; }
 
-    .blended-model { margin: 36px 0; background: var(--ink); padding: 28px 32px; }
+    .blended-model { margin: 36px 0; background: #11161f; padding: 28px 32px; }
     .blended-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
     .blended-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); margin-bottom: 16px; }
-    .blended-panel { padding: 18px 20px; background: var(--ink); }
+    .blended-panel { padding: 18px 20px; background: #11161f; }
     .blended-panel-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
     .blended-panel-price { font-family: var(--mono); font-size: 32px; font-weight: 600; line-height: 1; margin-bottom: 10px; }
     .blended-panel-price.escrow { color: #7ecb7e; }
@@ -168,11 +168,11 @@
     .framework-ref-label { font-family: var(--ui); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
     .framework-ref p { font-size: 16px !important; line-height: 1.65; color: var(--ink-medium) !important; margin-bottom: 10px !important; }
     .framework-ref p:last-child { margin-bottom: 0 !important; }
-    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(155,34,38,0.3); }
+    .framework-ref a { color: var(--accent); border-bottom: 1px solid rgba(53,163,255,0.3); }
     .framework-ref a:hover { border-bottom-color: var(--accent); }
 
     .status-block { margin: 40px 0; border: 1px solid var(--rule); overflow: hidden; }
-    .status-head { background: var(--ink); padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    .status-head { background: #11161f; padding: 12px 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
     .status-entry { padding: 18px 20px; border-top: 1px solid var(--rule); background: var(--paper); }
     .status-entry:nth-child(even) { background: var(--paper-soft); }
     .status-type { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; font-weight: 600; }
@@ -196,7 +196,7 @@
     .footer-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--rule); background: var(--paper); font-family: var(--ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-medium); font-weight: 500; transition: border-color 0.15s, color 0.15s; }
     .footer-link:hover { border-color: var(--accent); color: var(--accent); }
     .footer-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .footer-link.primary:hover { background: #7f1d1d; border-color: #7f1d1d; }
+    .footer-link.primary:hover { background: #6cbcff; border-color: #6cbcff; }
     .footer-link::after { content: "→"; font-size: 13px; }
 
     .disclaimer { margin-top: 40px; padding: 18px 20px; background: var(--paper-soft); border: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.7; }
@@ -217,6 +217,10 @@
       .site-footer { padding: 0 20px 32px; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.post-title,.hero-h1,.card-title,.calc-signpost-title{font-family:"Poppins",system-ui,sans-serif;letter-spacing:-0.01em;}
+</style>
 </head>
 <body>
 
@@ -253,7 +257,7 @@
   <div class="post-body">
 
     <!-- UPDATE BANNER -->
-    <div style="margin-bottom:32px; padding:18px 22px; background:#fff8e6; border:1px solid #c9a84c; border-left:4px solid #c9a84c;">
+    <div style="margin-bottom:32px; padding:18px 22px; background:#221c10; border:1px solid #c9a84c; border-left:4px solid #c9a84c;">
       <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#8a6020; font-weight:600; margin-bottom:10px;">⟳ &nbsp;This article has been updated — May 2026</div>
       <p style="font-family:var(--ui); font-size:14px; color:var(--ink-medium); line-height:1.65; margin:0 0 10px;">Four rounds of additions have been made after initial publication. The core finding — DvP cannot be leg-decoupled — is unchanged. No previously stated claim was retracted or weakened.</p>
       <div style="font-family:var(--ui); font-size:13px; color:var(--ink); line-height:1.7;">
@@ -760,7 +764,7 @@
     </p>
 
     <p>
-      The pricing thesis in this note depends on XRP being the bridge asset specifically — not merely a token used on XRPL. The case rests on the sovereignty and non-dollar corridor argument developed in <a href="/observatory/plumbing-paper/" style="color:var(--accent);border-bottom:1px solid rgba(155,34,38,0.3)">Observatory No. 3</a>: for cross-currency DvP between non-aligned jurisdictions, RLUSD is a dollar instrument, regional stablecoins are sovereign instruments, and only a permissionless non-sovereign bridge satisfies the jurisdictional neutrality requirement. The DvP pricing argument is only as strong as the non-dollar corridor argument that underlies it.
+      The pricing thesis in this note depends on XRP being the bridge asset specifically — not merely a token used on XRPL. The case rests on the sovereignty and non-dollar corridor argument developed in <a href="/observatory/plumbing-paper/" style="color:var(--accent);border-bottom:1px solid rgba(53,163,255,0.3)">Observatory No. 3</a>: for cross-currency DvP between non-aligned jurisdictions, RLUSD is a dollar instrument, regional stablecoins are sovereign instruments, and only a permissionless non-sovereign bridge satisfies the jurisdictional neutrality requirement. The DvP pricing argument is only as strong as the non-dollar corridor argument that underlies it.
     </p>
 
     <!-- SECTION 07 — SIGNAL 01 UPDATED -->
@@ -835,7 +839,7 @@
           <strong>Once BatchV1_1 activates, on-chain data will show batch transaction volume.</strong>
           Non-attributable by counterparty, but ticket sizes will be visible. The first confirmed
           atomic DvP batch transaction at $100M+ on XRPL is a threshold event for the adoption
-          probability in <a href="/part6/" style="color:var(--accent);border-bottom:1px solid rgba(155,34,38,0.3)">Part VI</a>.
+          probability in <a href="/part6/" style="color:var(--accent);border-bottom:1px solid rgba(53,163,255,0.3)">Part VI</a>.
         </div>
       </div>
 
